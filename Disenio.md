@@ -1,11 +1,11 @@
 # Diseño
 
-## Máquinas de estado
+## Máquinas de estados
 
-Máquina de estado de *Aval*.
+Máquina de estados de *Aval*.
 
-![Máquina de estado Aval](images/maquina-de-estado-aval.png)
+![Máquina de estados de Aval](images/maquina-de-estados-de-aval.png)
 
-Máquina de estado de *Reclamo*.
+Máquina de estados de *Reclamo*.
 
-![Máquina de estado Reclamo](images/maquina-de-estado-reclamo.png)
+![Máquina de estados de Reclamo](images/maquina-de-estados-de-reclamo.png)
