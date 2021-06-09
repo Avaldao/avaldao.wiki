@@ -1,6 +1,6 @@
 # Análisis
 
-Aqué se especifican los actores intervinientes en el sistema, los principales casos de uso y procesos llevados a cabo en la plataforma.
+Aquí se especifican los actores intervinientes en el sistema, los principales casos de uso y procesos llevados a cabo en la plataforma.
 
 ## Actores
 
@@ -27,7 +27,7 @@ Aqué se especifican los actores intervinientes en el sistema, los principales c
 
 ![Proceso de pago](images/proceso-de-pago.png)
 
-- **Informar pago**: el *Avalado* informa un pago sobre un aval. EL pago desbloquea el monto desde el fondo de garantía.
+- **Informar pago**: el *Avalado* informa un pago sobre un aval. El pago desbloquea el monto desde el fondo de garantía.
 
 ### Proceso de reclamo de reintegro por morocidad
 
