@@ -1,6 +1,6 @@
 # Preguntas
 
-- De dónde se obtienen los montos para el fondo de garantía?
+- De dónde se obtienen los montos para el fondo de garantía? Qué actor realiza el ingreso?
 - Por qué el completado del aval no se realiza durante la solicitud inicial?
 - Cuándo realizar el chequeo de fondos para firmar el contrato? Luego de completarlo?
 - Es necesario que Avaldao firme en última instancia el aval? Por qué es ncesario mantener un orden?
