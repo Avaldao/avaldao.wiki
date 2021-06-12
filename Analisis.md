@@ -4,17 +4,17 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ## Actores
 
-![Actores](images/actores.png)
+![Actores](images/actores.svg)
 
 ## Casos de uso
 
-![Casos de uso](images/casos-de-uso.png)
+![Casos de uso](images/casos-de-uso.svg)
 
 ## Procesos
 
 ### Proceso de avalado
 
-![Proceso de avalado](images/proceso-de-avalado.png)
+![Proceso de avalado](images/proceso-de-avalado.svg)
 
 - **Solitar aval**: se describe el proyecto, a quién se va a beneficiar, por qué se requiere un aval, qué se requiere adquirir, montos estimados, etc.
 - **Evaluar solicitud de aval**: se evalúa si la solitud de aval es apta para el sistema.
@@ -25,13 +25,13 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ### Proceso de pago
 
-![Proceso de pago](images/proceso-de-pago.png)
+![Proceso de pago](images/proceso-de-pago.svg)
 
 - **Informar pago**: el *Avalado* informa un pago sobre un aval. El pago desbloquea el monto desde el fondo de garantía.
 
 ### Proceso de reclamo de reintegro por morocidad
 
-![Proceso de reclamo de reintegro por morocidad](images/proceso-de-reclamo-de-reintegro-por-morocidad.png)
+![Proceso de reclamo de reintegro por morocidad](images/proceso-de-reclamo-de-reintegro-por-morocidad.svg)
 
 - **Reclamar reintegro por morocidad**: el *Comerciante* inicia el reclamo de reintegro por morocidad al no recibir el pago por parte del *Avalado* de un aval.
 - **Verificar incumplimiento de pago**: el *Solicitante* evalúa el caso y verifica si efectivamente el *Avalado* ha incumplido el pago.
