@@ -26,12 +26,6 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 - **Firmar conformidad de aval**: los usuarios *Solicitante*, *Comerciante*, *Avalado* y *Avaldao* (en última instancia) firman con sus claves privadas el aval completado. Con la firma de los 3 usuarios se bloquea el monto del aval en el fondo de garantía.
 - **Verificar que el fondo de garantía sea suficiente para el aval**: el aval puede firmarse por parte de *Avaldao* una vez que el fondo de garantía cuente con el monto suficiente para cubrir el pago. Esta actividad debe realizarse de manera automática, impidiendo firmar si no existen suficientes fondos.
 
-### Proceso de pago
-
-![Proceso de pago](images/proceso-de-pago.svg)
-
-- **Informar pago**: el *Avalado* informa un pago sobre un aval. El pago desbloquea el monto desde el fondo de garantía.
-
 ### Proceso de reclamo de reintegro por morocidad
 
 ![Proceso de reclamo de reintegro por morocidad](images/proceso-de-reclamo-de-reintegro-por-morocidad.svg)
@@ -42,15 +36,26 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 - **Aceptar reclamo de pago**: el reclamo es aceptado y se habilita el reintegro para que se lleve a cabo.
 - **Ejecutar reintegro por morocidad**: con la firma de *Avaldao* se ejecuta el reintegro reclamado. El monto es tomado desde el fondo de garantía y enviado a la cuenta del *Comerciante*.
 
-### Desbloqueo de fondo de cuota de aval
+### Desbloqueo automático de fondos de cuota de aval
 
-![Proceso de desbloqueo de fondo de cuota de aval](images/proceso-de-desbloqueo-de-fondo-de-cuota-de-aval.svg)
+![Proceso de desbloqueo automático de fondos de cuota de aval](images/proceso-de-desbloqueo-automatico-de-fondos-de-cuota-de-aval.svg)
 
-- **Iniciar desbloqueo de fondo de aval de una cuota**: se inicia el desbloqueo del fondo de garantía de un aval por un monto equivalente a una cuota. Esto es ejecutado al inicio del mes, automáticamente por una tarea programada.
+- **Iniciar desbloqueo de fondos de aval de una cuota**: se inicia el desbloqueo automático del fondo de garantía de un aval por un monto equivalente a una cuota. Esto es ejecutado al inicio del mes, automáticamente por una tarea programada.
 - **Aval reclamado?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos está en estado *Reclamado*. Esto significa que el comerciante inició un reclamo de reintegro de fondos al aval.
-- **Cancelar desbloqueo de fondos**: el desbloqueo de fondos es cancelado se realizar más acciones.
-- **Buscar cuota válida para desbloquear el fondo**: se busca la primer cuota que reune las condiciones para que sus fondos puedan ser desbloquedos. Se siguen las siguientes reglas:
+- **Cancelar desbloqueo de fondos**: el desbloqueo de fondos es cancelado sin realizar más acciones.
+- **Buscar cuota válida para desbloquear fondos**: se busca la primer cuota que reune las condiciones para que sus fondos puedan ser desbloquedos. Se siguen las siguientes reglas:
     - Se analizan todas las cuotas, desde la primera hasta la última. El proceso finaliza una vez que se encuentra una cuota válida para desbloquear o no se encuentra ninguna cuota válida.
     - Una cuota es válida para desbloquear fondos si su estado es *Pendiente* y han transcurrido más 10 días desde su fecha de vencimiento.
-- **Existe cuota válida?**: determina si existe o no una cuota válida desde donde desbloquear el fondo.
-- **Desbloquear fondo de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota desde donde se desbloqua el fondo pasa a *Pagada*.
+- **Existe cuota válida?**: determina si existe o no una cuota válida desde donde desbloquear los fondos.
+- **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Pagada*.
+- **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente* luego de desbloquear los fondos.
+- **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
+
+### Desbloqueo manual de fondos de cuota de aval
+
+![Proceso de desbloqueo manual de fondos de cuota de aval](images/proceso-de-desbloqueo-manual-de-fondos-de-cuota-de-aval.svg)
+
+- **Iniciar desbloqueo de fondos de aval de primer cuota Pendiente**: el *Solicitante* selecciona la primer cuota en estado *Pendiente* e inicia el desbloqueo de fondos de la cuota.
+- **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Pagada*.
+- **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente* luego de desbloquear los fondos.
+- **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*. 
