@@ -32,8 +32,8 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 - **Reclamar reintegro por morocidad**: el *Comerciante* inicia el reclamo de reintegro por morocidad al no recibir el pago por parte del *Avalado* de un aval.
 - **Aval reclamable?**: el sistema verifica si el aval es apto para que sea reclamado. Las reglas son las siguientes:
-    - El aval debe estar en estado *Firmado*.
-    - No deben haber transcurrido más de 10 días desde el vencimiento de la primera cuota *Pendiente*.
+    - El aval debe estar en estado *Vigente*.
+    - Deben haber transcurrido hasta 10 días desde el vencimiento de la primera cuota *Pendiente*.
 - **Crear reclamo para el aval**: el sistema crea un nuevo reclamo *Vigente* para el aval. Esto significa que los fondos no se desbloquearán de manera automática y re requerirá del desbloqueo manual.
 
 ### Proceso de reintegro por morocidad
