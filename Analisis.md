@@ -31,17 +31,21 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 ![Proceso de reclamo de reintegro por morocidad](images/proceso-de-reclamo-de-reintegro-por-morocidad.svg)
 
 - **Reclamar reintegro por morocidad**: el *Comerciante* inicia el reclamo de reintegro por morocidad al no recibir el pago por parte del *Avalado* de un aval.
-- **Verificar incumplimiento de pago**: el *Solicitante* evalúa el caso y verifica si efectivamente el *Avalado* ha incumplido el pago.
-- **Rechazar reclamo de pago**: el reclamo es rechazada y por lo tanto es descartado.
-- **Aceptar reclamo de pago**: el reclamo es aceptado y se habilita el reintegro para que se lleve a cabo.
-- **Ejecutar reintegro por morocidad**: con la firma de *Avaldao* se ejecuta el reintegro reclamado. El monto es tomado desde el fondo de garantía y enviado a la cuenta del *Comerciante*.
+- **Aval reclamable?**: el sistema verifica si el aval es apto para que sea reclamado. Las reglas son las siguientes:
+    - El aval debe estar en estado *Firmado*.
+    - No deben haber transcurrido más de 10 días desde el vencimiento de la primera cuota *Pendiente*.
+- **Crear reclamo para el aval**: el sistema crea un nuevo reclamo *Vigente* para el aval. Esto significa que los fondos no se desbloquearán de manera automática y re requerirá del desbloqueo manual.
+
+### Proceso de reintegro por morocidad
+
+![Proceso de reintegro por morocidad](images/proceso-de-reintegro-por-morocidad.svg)
 
 ### Desbloqueo automático de fondos de cuota de aval
 
 ![Proceso de desbloqueo automático de fondos de cuota de aval](images/proceso-de-desbloqueo-automatico-de-fondos-de-cuota-de-aval.svg)
 
 - **Iniciar desbloqueo de fondos de aval de una cuota**: se inicia el desbloqueo automático del fondo de garantía de un aval por un monto equivalente a una cuota. Esto es ejecutado al inicio del mes, automáticamente por una tarea programada.
-- **Aval reclamado?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos está en estado *Reclamado*. Esto significa que el comerciante inició un reclamo de reintegro de fondos al aval.
+- **Aval reclamado?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos tiene algún reclamo *Vigente*. Esto significa que el comerciante inició un reclamo de reintegro de fondos al aval.
 - **Cancelar desbloqueo de fondos**: el desbloqueo de fondos es cancelado sin realizar más acciones.
 - **Buscar cuota válida para desbloquear fondos**: se busca la primer cuota que reune las condiciones para que sus fondos puedan ser desbloquedos. Se siguen las siguientes reglas:
     - Se analizan todas las cuotas, desde la primera hasta la última. El proceso finaliza una vez que se encuentra una cuota válida para desbloquear o no se encuentra ninguna cuota válida.
@@ -58,4 +62,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 - **Iniciar desbloqueo de fondos de aval de primer cuota Pendiente**: el *Solicitante* selecciona la primer cuota en estado *Pendiente* e inicia el desbloqueo de fondos de la cuota.
 - **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Pagada*.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente* luego de desbloquear los fondos.
-- **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*. 
+- **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
+- **Existe reclamo?**: determina si el aval cuenta con un relamo *Vigente*.
+- **Existe cuota en mora?**: determina si a la fecha actual, existe al menos una cuota *Pendiente* y han pasado más de 10 días desde su fecha de vencimiento.
+- **Cerrar reclamo por morocidad**: el reclamo sobre el aval es cerrado.
