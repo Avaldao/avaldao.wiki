@@ -40,6 +40,14 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ![Proceso de reintegro por morocidad](images/proceso-de-reintegro-por-morocidad.svg)
 
+- **Ejecutar reintegro por morocidad**: el usuario *Avaldao* ejecuta el reintegro reintegro por morocidad, previmente reclamado por el usuario *Comerciante*.
+- **Detectar cuotas a reintegrar**: se detectan aquellas cuotas *Pendientes* para las cuales han transcurrido más de 10 días desde su fecha de vencimiento. El monto de estas cuotas será reintegrado al usuario *Comerciante* que ha hecho el reclamo.
+- **Hay cuota a reintegrar?**: si exite al menos una cuota a reintegrar entre las cuotas pendientes detectadas.
+- **Tomar primer cuota a reintegar**: se toma la primer cuota detectada para ser procesada por el reintegro.
+- **Reintegrar cuota**: reintegrar el monto de la cuota en la wallet del usuario *Comerciante*. El estado de la cuota pasa a *Reintegrada*.
+- **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente*.
+- **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
+
 ### Desbloqueo automático de fondos de cuota de aval
 
 ![Proceso de desbloqueo automático de fondos de cuota de aval](images/proceso-de-desbloqueo-automatico-de-fondos-de-cuota-de-aval.svg)
