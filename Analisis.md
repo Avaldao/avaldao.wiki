@@ -34,7 +34,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 - **Aval reclamable?**: el sistema verifica si el aval es apto para que sea reclamado. Las reglas son las siguientes:
     - El aval debe estar en estado *Vigente*.
     - Deben haber transcurrido hasta 10 días desde el vencimiento de la primera cuota *Pendiente*.
-- **Crear reclamo para el aval**: el sistema crea un nuevo reclamo *Vigente* para el aval. Esto significa que los fondos no se desbloquearán de manera automática y re requerirá del desbloqueo manual.
+- **Crear reclamo para el aval**: el sistema crea un nuevo reclamo *Vigente* para el aval. Esto significa que los fondos no se desbloquearán de manera automática y se requerirá del desbloqueo manual.
 
 ### Proceso de reintegro por morocidad
 
@@ -45,6 +45,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 - **Hay cuota a reintegrar?**: si exite al menos una cuota a reintegrar entre las cuotas pendientes detectadas.
 - **Tomar primer cuota a reintegar**: se toma la primer cuota detectada para ser procesada por el reintegro.
 - **Reintegrar cuota**: reintegrar el monto de la cuota en la wallet del usuario *Comerciante*. El estado de la cuota pasa a *Reintegrada*.
+- **Cerrar reclamo**: el sistema cierra el reclamo, colocándolo en estado *Cerrado*.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente*.
 - **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
 
@@ -74,3 +75,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 - **Existe reclamo?**: determina si el aval cuenta con un relamo *Vigente*.
 - **Existe cuota en mora?**: determina si a la fecha actual, existe al menos una cuota *Pendiente* y han pasado más de 10 días desde su fecha de vencimiento.
 - **Cerrar reclamo por morocidad**: el reclamo sobre el aval es cerrado.
+
+### Ejemplos
+
+![Ejemplo de aval sin reclamos](images/ejemplo-aval-sin-reclamos.svg)
