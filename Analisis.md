@@ -78,4 +78,12 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ### Ejemplos
 
-![Ejemplo de aval sin reclamos](images/ejemplo-aval-sin-reclamos.svg)
+![Ejemplo de aval sin reclamo](images/ejemplo-aval-sin-reclamo.svg)
+
+![Ejemplo de aval con reclamo sin reintegro](images/ejemplo-aval-con-reclamo-sin-reintegro.svg)
+
+![Ejemplo de aval con reclamo y reintegro intermedio](images/ejemplo-aval-con-reclamo-y-reintegro-intermedio.svg)
+
+![Ejemplo de aval con reclamo y reintegro total](images/ejemplo-aval-con-reclamo-y-reintegro-total.svg)
+
+![Ejemplo de aval con reclamos](images/ejemplo-aval-con-reclamos.svg)

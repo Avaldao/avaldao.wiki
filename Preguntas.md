@@ -1,6 +1,3 @@
 # Preguntas
 
-- Cómo se realiza el incumplimiento de un pago?
-- El Comerciante puede reclamar por cuota o debe especificar cuáles cuotas deben ser incluidas en el reintegro?
-- De qué manera se informa un pago? Lo informa el Avalado? EL Solicitante (generaría una centralización de trabajo aquí)?
-- Cuál es el estado de una aval una vez cumplimentado todos los pagos?
+- Se prefiere un esquema donde hay un límite de 10 días posterior al vencimiento? O una segunda fecha de vencimiento de cuota? Entre el 1er y 2do vencimiento, el Comerciante puede reclamar. Luego del 2do vencimiento se desbloquea automáticamente el fondo.
