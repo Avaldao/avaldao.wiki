@@ -1,12 +1,12 @@
 # Avaldao
 
-[Avaldao](https://avaldao.com) tiene la visión de convertirse en la primera Sociedad de Garantía Recíproca (SGR) descentralizada. Una solución DeFi que otorgue garantías a individuos y microempresas no bancarizadas o sin historial crediticio para que puedan acceder a créditos convenientes, en particular, créditos comerciales. Una solución sin KYC que permita otorgar garantías en función de la reputación y no por su características individuales (género, etnia, situciación famiiar/social, localización, etc.) y sin colateral (sin contragarantía) que permita a todxs comenzar o volver a comenzar.
+[Avaldao](https://avaldao.com) tiene la visión de convertirse en la primera Sociedad de Garantía Recíproca (SGR) descentralizada. Una solución DeFi que otorgue garantías a individuos y microempresas no bancarizadas o sin historial crediticio para que puedan acceder a créditos convenientes, en particular, créditos comerciales. Una solución sin KYC que permita otorgar garantías en función de la reputación y no por su características individuales (género, etnia, situación familiar/social, localización, etc.) y sin colateral (sin contragarantía) o con garantía insuficiente (Undercollateralized Lending).
 
 **Problema que intenta resolver**
 
 Individuos, familias y microempesas: no acceden al crédito comercial (cuotas) porque no tienen tarjetas de crédito o garantías (por ejemplo recibos de sueldo, titularidad de bienes, etc.).
-Comercios: tienen opciones de financiación pero necesitan garantías cuando son personas sin antedecentes en su comercio o no pueden presentar una garantía.
-Donantes: quieren apalancamiento, transparencia y sostenibilidad.
+Comercios: tienen opciones de financiación pero necesitan garantías cuando son personas sin antecedentes en su comercio o no pueden presentar una garantía.
+Donantes: quieren que sus donaciones o préstamos puedan apalancar otros recursos para aumentar el impacto, además de transparencia y sostenibilidad.
 
 Oportunidades que se quieren aprovechar:
 
