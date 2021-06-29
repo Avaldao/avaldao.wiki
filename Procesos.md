@@ -1,6 +1,6 @@
 # Procesos
 
-EN esta sección se describen los distintos procesos de Avaldo.
+En esta sección se describen los distintos procesos de Avaldo.
 
 ## Proceso de avalado
 

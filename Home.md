@@ -17,3 +17,9 @@ Oportunidades que se quieren aprovechar:
 ## Cómo funciona
 
 ![Cómo funciona](images/como-funciona.jpg)
+
+## Roadmap
+
+A continuación se presentan las principales etapas del proyecto:
+
+![Roadmap](images/roadmap.svg)
