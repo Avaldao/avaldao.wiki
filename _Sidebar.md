@@ -5,4 +5,4 @@
 * [Diseño](Disenio)
 * [Arquitectura](Arquitectura)
 * [Preguntas](Preguntas)
-* [Planificación](Planificación)
+* [Planificación](Planificacion)
