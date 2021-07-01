@@ -70,8 +70,4 @@ En esta sección se describen los distintos procesos de Avaldo.
 
 ![Ejemplo de aval con reclamo sin reintegro](images/ejemplo-aval-con-reclamo-sin-reintegro.svg)
 
-![Ejemplo de aval con reclamo y reintegro intermedio](images/ejemplo-aval-con-reclamo-y-reintegro-intermedio.svg)
-
 ![Ejemplo de aval con reclamo y reintegro total](images/ejemplo-aval-con-reclamo-y-reintegro-total.svg)
-
-![Ejemplo de aval con reclamos](images/ejemplo-aval-con-reclamos.svg)
