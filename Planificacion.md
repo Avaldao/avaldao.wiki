@@ -4,7 +4,7 @@ El roadmap general del proyecto es el siguiente.
 
 ![Roadmap](images/roadmap.svg)
 
-Dentro de la *Etapa 1*, se priorizará el desarrollo de los siguientes casos de uso agrupados en epics:
+Dentro de la *Etapa 1*, se prioriza el desarrollo de los siguientes casos de uso agrupados en epics:
 
 - Epic 1: Constitución de aval y firma de conformidad
     - CU: *Completar contrato de aval*
