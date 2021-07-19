@@ -12,10 +12,10 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ### Completar contrato de aval
 
-- **Actor**: Solicitante
-- **Precondición**: El Solicitante tiene que haber hecho la solicitud del aval y Avaldao la tiene que haber aceptado.
-- **Disparador**: El usuario presiona el botón *Completar* sobre el aval aceptado.
-- **Flujo principal**
+**Actor**: Solicitante<br>
+**Precondición**: El Solicitante tiene que haber hecho la solicitud del aval y Avaldao la tiene que haber aceptado.<br>
+**Disparador**: El usuario presiona el botón *Completar* sobre el aval aceptado.<br>
+**Flujo principal**
 
 1. El usuario presiona el botón *Completar* sobre el aval aceptado.
 2. El sistema presenta un formulario para completar el aval con los siguientes datos: dirección pública de la wallet del Comerciante, dirección pública de la wallet del Avalado.
@@ -25,11 +25,11 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 6. El usuario firma la operación en la wallet.
 7. El sistema almacena el contrato de aval con los datos cargados en la blockchain. El CU finaliza. 
 
-- **Flujos alternativos**
+**Flujos alternativos**
 
 4.1. El sistema detecta que los datos ingresados son incorrectos y advierte del error.<br>
 
-- **Excepciones**
+**Excepciones**
 
 3.1. El usuario presiona el botón *Cancelar*. El CU finaliza.<br>
 6.1. El usuario rechaza la firma de la operación. El CU finaliza.<br>
