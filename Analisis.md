@@ -19,7 +19,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 1. El usuario presiona el botón *Completar* sobre el aval aceptado.
 2. El sistema presenta un formulario para completar el aval con los siguientes datos: dirección pública de la wallet del Comerciante, dirección pública de la wallet del Avalado.
-3. El usuario presiona el botón *Aceptar*.
+3. El usuario presiona el botón *Completar*.
 4. El sistema valida que los datos ingresados sean correctos.
 5. El sistema solicita firmar la operación con la wallet del usuario.
 6. El usuario firma la operación en la wallet.
