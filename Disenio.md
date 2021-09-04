@@ -17,3 +17,26 @@ Máquina de estados de *Cuota*.
 Máquina de estados de *Reclamo*.
 
 ![Máquina de estados de Reclamo](images/maquina-de-estados-de-reclamo.svg)
+
+## Firma de aval
+
+La firma del aval se realiza off chain primerame, sin costos de RBTC, almacenando la firma de los usuarios en MongoDB. La firma es requerida a través del estandar [EIP-712](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md), el cual especifica la firma de un mensaje estructurado.
+
+El mensaje firmado por el usuario tiene el siguiente formato, con datos de ejemplo:
+
+```
+id: 6133e57c0a083c0012b11bb0
+infoCid: /ipfs/QmPKLdLSMqqdAPKb5wNfMWWTeVVswoThhD1xdpjJaanqJB
+avaldao: 0xee4b388fb98420811C9e04AE8378330C05A2735a
+solicitante: 0x0bfA3B6b0E799F2eD34444582187B2cDf2fB11a7
+comerciante: 0x36d1d3c43422EF3B1d7d23F20a25977c29BC3f0e
+avalado: 0x9063541acBD959baeB6Bf64158944b7e5844534a
+```
+
+La wallet requiere la siguinte firma:
+
+![eip-712-sign](images/eip-712-sign.png)
+
+De esta manera, el usuario visualiza qué aval está firmando.
+
+Una vez que todos los usuarios firman off chain el aval, se firma el aval on chain, verificando la firma de cada uno de los usuarios. Esta última operación sí tiene costo de RBTC ya que requiere de una transacción en la blockchain.
