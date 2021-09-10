@@ -7,3 +7,4 @@
 * [Planificación](Planificacion)
 * [Preguntas](Preguntas)
 * [Despliegue](Despliegue)
+* [Releases](Releases)
