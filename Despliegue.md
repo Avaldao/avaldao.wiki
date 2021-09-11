@@ -35,11 +35,18 @@ El nodo *IPFS* se utiliza como Gateway de la *Dapp* en el browser. Para asegurar
 
 No se cuenta con un nodo propio de la Blockchain de *RSK*, sino que se utiliza el nodo público de la red *Testnet* accesible desde https://public-node.testnet.rsk.co.
 
+### Feathers
+
+La ejecución de Feathers debe realizarse de la siguiente manera:
+
+```
+docker run --name avaldao-feathers -v /etc/avaldao/feathers/default.json:/usr/src/app/config/default.json:rw -v /etc/avaldao/feathers/.env:/usr/src/app/.env:rw -v /etc/avaldao/feathers/.env:/usr/src/app/config/.env:rw -p 7030:3030/tcp --net avaldao_default --restart always --expose 3030/tcp -e 'NODE_VERSION=10.21.0' -e 'YARN_VERSION=1.22.4' -d acdi/avaldao-feathers:latest
+```
+
 ### Despliegue de nuevas versiones en testing
 Los repositorios de la dapp y feathers cuentan con [actions](https://github.com/features/actions) que automatizan el proceso de generación de nuevas imágenes y el despliegue en algunos casos.  
-En el caso de la *dapp*, los **push sobre la rama master** disparan un action que se encarga de armar el build de testing y dejarlo
-disponible en https://beta.avaldao.com.  
-En el caso de *feathers*, los **push sobre la rama master** disparan un action que crea una nueva imagen de contenedor para *acdi/avaldao-feathers:latest*. La imagen es subida automáticamente a dockerhub, pero para actualizar la versión en la máquina virtual es necesario ejecutar lo siguiente `` docker pull acdi/avaldao-feathers:latest``. También puede ser necesario actualizar las versiones dentro de los archivos de docker-compose.  
+En el caso de la *dapp*, los **push sobre la rama master** disparan un action que se encarga de armar el build de testing y dejarlo disponible en https://beta.avaldao.com.  
+En el caso de *feathers*, los **push sobre la rama master** disparan un action que crea una nueva imagen del contenedor para *acdi/avaldao-feathers:latest*. La imagen es subida automáticamente a dockerhub, pero para actualizar la versión en la máquina virtual es necesario ejecutar lo siguiente ``docker pull acdi/avaldao-feathers:latest`` y volver a ejecutar el contenedor a partir de la nueva imagen. También puede ser necesario actualizar las versiones dentro de los archivos de docker-compose.  
 
 Para comprobar que versión de la dapp es la que se está utilizando actualmente, se puede consultar el siguiente link: https://beta.avaldao.com/version.html
 
