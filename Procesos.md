@@ -1,13 +1,13 @@
 # Procesos
 
-En esta sección se describen los distintos procesos de Avaldo.
+En esta sección se describen los distintos procesos de Avaldao.
 
 ## Proceso de avalado
 
 ![Proceso de avalado](images/proceso-de-avalado.svg)
 
-- **Solitar aval**: se describe el proyecto, a quién se va a beneficiar, por qué se requiere un aval, qué se requiere adquirir, montos estimados, etc.
-- **Evaluar solicitud de aval**: se evalúa si la solitud de aval es apta para el sistema.
+- **Solicitar aval**: se describe el proyecto, a quién se va a beneficiar, por qué se requiere un aval, qué se requiere adquirir, montos estimados, etc.
+- **Evaluar solicitud de aval**: se evalúa si la solicitud de aval es apta para el sistema.
 - **Rechazar solicitud de aval**: la solicitud es rechazada y por lo tanto es descartada.
 - **Aceptar solicitud de aval**: la solicitud es aceptada y se habilita el aval para ser completado.
 - **Completar aval**: el aval es completado con las direcciones públicas de los usuarios *Comerciante* y *Avalado*.
@@ -22,6 +22,7 @@ En esta sección se describen los distintos procesos de Avaldo.
 - **Reclamar reintegro por morocidad**: el *Comerciante* inicia el reclamo de reintegro por morocidad al no recibir el pago por parte del *Avalado* de un aval.
 - **Aval reclamable?**: el sistema verifica si el aval es apto para que sea reclamado. Las reglas son las siguientes:
     - El aval debe estar en estado *Vigente*.
+    - El aval no debe tener un reclamo en estado *Vigente*.
     - La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.
 - **Crear reclamo para el aval**: el sistema crea un nuevo reclamo *Vigente* para el aval. Esto significa que los fondos no se desbloquearán de manera automática y se requerirá del desbloqueo manual.
 
@@ -31,7 +32,7 @@ En esta sección se describen los distintos procesos de Avaldo.
 
 - **Ejecutar reintegro por morocidad**: el usuario *Avaldao* ejecuta el reintegro por morocidad, previmente reclamado por el usuario *Comerciante*.
 - **Detectar cuotas a reintegrar**: se detectan aquellas cuotas *Pendientes* donde la fecha actual es mayor a la fecha de vencimiento. El monto de estas cuotas será reintegrado al usuario *Comerciante* que ha hecho el reclamo.
-- **Hay cuota a reintegrar?**: si exite al menos una cuota a reintegrar entre las cuotas pendientes detectadas.
+- **Hay cuota a reintegrar?**: si existe al menos una cuota a reintegrar entre las cuotas pendientes detectadas.
 - **Tomar primer cuota a reintegar**: se toma la primer cuota detectada para ser procesada por el reintegro.
 - **Reintegrar cuota**: reintegrar el monto de la cuota en la wallet del usuario *Comerciante*. El estado de la cuota pasa a *Reintegrada*.
 - **Cerrar reclamo**: el sistema cierra el reclamo, colocándolo en estado *Cerrado*.
@@ -47,7 +48,7 @@ En esta sección se describen los distintos procesos de Avaldo.
 - **Cancelar desbloqueo de fondos**: el desbloqueo de fondos es cancelado sin realizar más acciones.
 - **Buscar cuota válida para desbloquear fondos**: se busca la primer cuota que reune las condiciones para que sus fondos puedan ser desbloquedos. Se siguen las siguientes reglas:
     - Se analizan todas las cuotas, desde la primera hasta la última. El proceso finaliza una vez que se encuentra una cuota válida para desbloquear o no se encuentra ninguna cuota válida.
-    - Una cuota es válida para desbloquear fondos si su estado es *Pendiente* y la fecha actual es igual o mayor a la fecha de desbloqueo de fondos de la cuenta.
+    - Una cuota es válida para desbloquear fondos si su estado es *Pendiente* y la fecha actual es igual o mayor a la fecha de desbloqueo de fondos de la cuota.
 - **Existe cuota válida?**: determina si existe o no una cuota válida desde donde desbloquear los fondos.
 - **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Pagada*.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente* luego de desbloquear los fondos.

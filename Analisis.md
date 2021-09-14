@@ -23,7 +23,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 4. El sistema valida que los datos ingresados sean correctos.
 5. El sistema solicita firmar la operación con la wallet del usuario.
 6. El usuario firma la operación en la wallet.
-7. El sistema almacena el contrato de aval con los datos cargados en la blockchain, colocándolo en estado *Completado*. El CU finaliza. 
+7. El sistema almacena el contrato de aval con los datos cargados en la blockchain, colocándolo en estado *Completado*.
 8. El sistema presenta el aval con su nuevo estado. El CU finaliza.
 
 **Flujos alternativos**
@@ -65,4 +65,4 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ### Ingresar fondos
 
-Como usuario *Inversor* requiero ingresar fondos al sistema para aportar a la constitución del fondo de garantía. La aplicación debe presentar nada más un QR con la dirección pública de la wallet donde transferir fondos para que usuario pueda realizar la transferencia a través de su wallet (mobile).
+Como usuario *Inversor* requiero ingresar fondos al sistema para aportar a la constitución del fondo de garantía. La aplicación debe presentar nada más un QR con la dirección pública de la wallet donde transferir fondos para que el usuario pueda realizar la transferencia a través de su wallet (mobile).
