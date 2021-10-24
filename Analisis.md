@@ -83,6 +83,31 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 7.1. El usuario rechaza la firma de la operación. El CU finaliza.<br>
 8.1. El sistema no puede confirmar la transacción en la blockchain. El CU finaliza.<br>
 
+### Desbloqueo automático de fondos de cuota de aval 
+
+**Actor**: Time trigger<br>
+**Precondición**: El aval debe estar en estado *Vigente* y sin reclamos en estado *Vigente*.<br>
+**Disparador**: El time trigger dispara la ejecución del CU desde una tarea programada. *TODO: por el momento la ejecución se realiza manualmente.*<br>
+**Flujo principal**
+
+1. El time trigger lanza la ejecución del desbloqueo automático sobre el smart contract, especificando la dirección del aval sobre el cual se desbloquea el fondo de la cuota.
+2. El sistema verifica que el desbloqueo se realice con la cuenta del usuario *Avaldao.*
+3. El sistema verifica que el aval esté en estado *Vigente* y que no cuente con reclamos en estado *Vigente*.
+4. El sistema busca la primer cuota en estado *Pendiente*, cuya fecha de desbloqueo de fondos sea posterior o igual a la fecha actual.
+5. El sistema retorna al fondo de garantía general los tokens bloqueados en el aval, equivalentes al monto FIAT de la cuota. *TODO Esta especificación asume que los token tienen el mismo valor que al momento de bloquearse en el aval, lo cual debe mejorarse.*
+6. El sistema coloca a la cuota en estado *Pagada*.
+7. El sistema coloca el aval en estado *Finalizado* si ya no cuenta con cuotas en estado *Pendiente*. El CU finaliza.
+
+**Flujos alternativos**
+
+4.1. El sistema cancela el desbloqueo de fondos de cuota y no actualiza ninguna cuota.<br>
+7.1. El sistema conserva el aval en estado *Vigente* porque aún quedan cuotas por pagar. El CU finaliza.
+
+**Excepciones**
+
+2.1. El sistema cancela el desbloqueo de fondos de cuota porque no es ejecutado por *Avaldao*. El CU finaliza.<br>
+3.1. El sistema cancela el desbloqueo de fondos de cuota porque el aval no está vigente o tiene un reclamo por resolver. El CU finaliza.<br>
+
 ### Ingresar fondos
 
 Como usuario *Inversor* requiero ingresar fondos al sistema para aportar a la constitución del fondo de garantía. La aplicación debe presentar nada más un QR con la dirección pública de la wallet donde transferir fondos para que el usuario pueda realizar la transferencia a través de su wallet (mobile).
