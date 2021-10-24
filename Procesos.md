@@ -44,6 +44,7 @@ En esta sección se describen los distintos procesos de Avaldao.
 ![Proceso de desbloqueo automático de fondos de cuota de aval](images/proceso-de-desbloqueo-automatico-de-fondos-de-cuota-de-aval.svg)
 
 - **Iniciar desbloqueo de fondos de aval de una cuota**: se inicia el desbloqueo automático del fondo de garantía de un aval por un monto equivalente a una cuota. Esto es ejecutado automáticamente por una tarea programada.
+- **Aval vigente?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos está en estado *Vigente*.
 - **Aval reclamado?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos tiene algún reclamo *Vigente*. Esto significa que el comerciante inició un reclamo de reintegro de fondos al aval.
 - **Cancelar desbloqueo de fondos**: el desbloqueo de fondos es cancelado sin realizar más acciones.
 - **Buscar cuota válida para desbloquear fondos**: se busca la primer cuota que reune las condiciones para que sus fondos puedan ser desbloquedos. Se siguen las siguientes reglas:
