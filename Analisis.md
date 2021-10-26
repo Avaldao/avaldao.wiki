@@ -91,7 +91,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Flujo principal**
 
 1. El time trigger lanza la ejecución del desbloqueo automático sobre el smart contract, especificando la dirección del aval sobre el cual se desbloquea el fondo de la cuota.
-2. El sistema verifica que el desbloqueo se realice con la cuenta del usuario *Avaldao.*
+2. El sistema verifica que el desbloqueo se realice con la cuenta del usuario *Avaldao*.
 3. El sistema verifica que el aval esté en estado *Vigente* y que no cuente con reclamos en estado *Vigente*.
 4. El sistema busca la primer cuota en estado *Pendiente*, cuya fecha de desbloqueo de fondos sea posterior o igual a la fecha actual.
 5. El sistema retorna al fondo de garantía general los tokens bloqueados en el aval, equivalentes al monto FIAT de la cuota. *TODO Esta especificación asume que los token tienen el mismo valor que al momento de bloquearse en el aval, lo cual debe mejorarse.*
@@ -100,13 +100,38 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 **Flujos alternativos**
 
-4.1. El sistema cancela el desbloqueo de fondos de cuota y no actualiza ninguna cuota.<br>
+4.1. Si no existe cuota con estas condiciones, el sistema cancela el desbloqueo de fondos de cuota y no actualiza ninguna cuota.<br>
 7.1. El sistema conserva el aval en estado *Vigente* porque aún quedan cuotas por pagar. El CU finaliza.
 
 **Excepciones**
 
 2.1. El sistema cancela el desbloqueo de fondos de cuota porque no es ejecutado por *Avaldao*. El CU finaliza.<br>
 3.1. El sistema cancela el desbloqueo de fondos de cuota porque el aval no está vigente o tiene un reclamo por resolver. El CU finaliza.<br>
+
+### Desbloqueo manual de fondos de cuota de aval 
+
+**Actor**: Solicitante<br>
+**Precondición**: El aval debe estar en estado *Vigente*.<br>
+**Disparador**: El usuario presiona el botón *Desbloquear cuota* desde la visualización del aval.<br>
+**Flujo principal**
+
+1. El usuario presiona el botón *Desbloquear cuota* desde la visualización del aval.
+2. El sistema verifica que el desbloqueo se realice con la cuenta del usuario *Solicitante*.
+3. El sistema verifica que el aval esté en estado *Vigente*.
+4. El sistema busca la primer cuota en estado *Pendiente*.
+5. El sistema retorna al fondo de garantía general los tokens bloqueados en el aval, equivalentes al monto FIAT de la cuota. *TODO Esta especificación asume que los token tienen el mismo valor que al momento de bloquearse en el aval, lo cual debe mejorarse.*
+6. El sistema coloca a la cuota en estado *Pagada*.
+7. El sistema coloca el aval en estado *Finalizado* si ya no cuenta con cuotas en estado *Pendiente*. El CU finaliza.
+8. Si el aval tiene un reclamo *Vigente* y no existe cuota en mora, entonces el sistema coloca el reclamo en estado *Cerrado*.
+
+**Flujos alternativos**
+
+4.1. Si no existe cuota en estado *Pendiente*, sl sistema cancela el desbloqueo de fondos de cuota y no actualiza ninguna cuota.<br>
+7.1. El sistema conserva el aval en estado *Vigente* porque aún quedan cuotas por pagar.
+
+**Excepciones**
+
+2.1. El sistema cancela el desbloqueo de fondos de cuota porque no es ejecutado por el *Solicitante*. El CU finaliza.<br>
 
 ### Ingresar fondos
 
