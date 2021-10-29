@@ -25,7 +25,7 @@ La firma del aval se realiza off chain primeramente, sin costos de RBTC, almacen
 El mensaje firmado por el usuario tiene el siguiente formato, con datos de ejemplo:
 
 ```
-id: 6133e57c0a083c0012b11bb0
+aval: 0x02f369569d33C6FeCBc9dcDF9C86F865C9255eEc
 infoCid: /ipfs/QmPKLdLSMqqdAPKb5wNfMWWTeVVswoThhD1xdpjJaanqJB
 avaldao: 0xee4b388fb98420811C9e04AE8378330C05A2735a
 solicitante: 0x0bfA3B6b0E799F2eD34444582187B2cDf2fB11a7

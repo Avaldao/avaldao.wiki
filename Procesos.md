@@ -64,7 +64,7 @@ En esta sección se describen los distintos procesos de Avaldao.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente* luego de desbloquear los fondos.
 - **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
 - **Existe reclamo?**: determina si el aval cuenta con un reclamo *Vigente*.
-- **Existe cuota en mora?**: determina si existe al menos una cuota *Pendiente* y la fecha actual es igual o mayor a la fecha de vencimiento.
+- **Existe cuota en mora?**: determina si existe al menos una cuota *Pendiente* y la fecha actual es mayor a la fecha de vencimiento.
 - **Cerrar reclamo por morocidad**: el reclamo vigente sobre el aval es cerrado.
 
 ## Ejemplos
