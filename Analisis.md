@@ -10,9 +10,25 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ![Casos de uso](images/casos-de-uso.svg)
 
+### Listar contratos de aval
+
+**Actor**: Solicitante, Comerciante, Avalado, Avaldao, Anónimo e Inversor.<br>
+**Precondición**: Debe existir al menos un aval para listar.<br>
+**Disparador**: El usuario ingresa a la página principal de la aplicación.<br>
+**Flujo principal**
+
+1. El usuario ingresa a la pantalla principal de la aplicación.
+2. El sistema presenta un listado con todos los avales registrados, visualizando la siguiente información por cada aval: proyecto, propósito, monto, estado, firmas de los usuarios *Avaldao*, *Solicitante*, *Comerciante* y *Avalado*.
+3. EL sistema presenta las siguientes acciones por cada aval: *Visualizar*, *Completar* y *Firmar*.
+4. El CU finaliza.
+
+**Flujos alternativos**
+
+**Excepciones**
+
 ### Visualizar contrato de aval
 
-**Actor**: Solicitante, Comerciante, Avalado y Avaldao<br>
+**Actor**: Solicitante, Comerciante, Avalado, Avaldao, Anónimo e Inversor.<br>
 **Precondición**: El aval tiene que existir entre los listados.<br>
 **Disparador**: El usuario presiona el botón *Visualizar* sobre el aval listado.<br>
 **Flujo principal**
@@ -22,13 +38,30 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 3. El sistema presenta el botón *Completar* si el aval está en estado *Aceptado* y el usuario autenticado es el *Solictante*.
 4. El sistema presenta el botón *Firmar* si el aval está en estado *Completado* y usuario autenticado es el *Solictante*, *Comerciante* o *Avalado*, o es el usuario *Avaldao* y el resto de los usuarios ya han firmado.
 5. El sistema presenta el botón *Reclamar*. *Deshabilitado por el momento*.
-6. El sistema presenta el botón *Desbloquear cuota*. *Deshabilitado por el momento*.
+6. El sistema presenta el botón *Desbloquear cuota*.
 6. El sistema presenta el botón *Volver* para volver al listado de avales.
 7. El CU finaliza.
 
 **Flujos alternativos**
 
 **Excepciones**
+
+### Visualizar balance de Fondo de Garantía
+
+**Actor**: Solicitante, Comerciante, Avalado, Avaldao, Anónimo e Inversor.<br>
+**Precondición**: -<br>
+**Disparador**: El usuario ingresa a la página principal de la aplicación.<br>
+**Flujo principal**
+
+1. El usuario ingresa a la pantalla principal de la aplicación.
+2. El sistema presenta el monto en dólares del fondo de garantía, equivalente a la suma de los montos en dólares de cada token que lo compone.
+3. EL sistema presenta cada token que compone el fondo de garantía, mostrando para cada uno el monto, símbolo y monto en dólares.
+4. El CU finaliza.
+
+**Flujos alternativos**
+
+**Excepciones**
+
 
 ### Completar contrato de aval
 

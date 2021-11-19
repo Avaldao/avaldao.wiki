@@ -18,6 +18,17 @@ Máquina de estados de *Reclamo*.
 
 ![Máquina de estados de Reclamo](images/maquina-de-estados-de-reclamo.svg)
 
+## Smart contract
+
+El diseño del smart contract de Avaldao se visualiza a continuación:
+
+![Smart Contracts](images/smart-contract-design.svg)
+
+- *Avaldao*: es una app de *Aragon* que centraliza operaciones sobre avales como su creación y firmado.
+- *Aval*: representa un contrato de aval entre los usuarios de Avaldao. Aquí se bloquean los fondos de un aval.
+- *Fondo de Garantía Vault*: almacena lo fondos crypto de garantías de Avaldao.
+- *Exchange Rate Provider*: provee la cotización de los token utilizados en las garantías.
+
 ## Firma de aval
 
 La firma del aval se realiza off chain primeramente, sin costos de RBTC, almacenando la firma de los usuarios en MongoDB. La firma es requerida a través del estandar [EIP-712](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md), el cual especifica la firma de un mensaje estructurado.
