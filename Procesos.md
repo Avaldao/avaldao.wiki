@@ -31,6 +31,7 @@ En esta sección se describen los distintos procesos de Avaldao.
 ![Proceso de reintegro por morocidad](images/proceso-de-reintegro-por-morocidad.svg)
 
 - **Ejecutar reintegro por morocidad**: el usuario *Avaldao* ejecuta el reintegro por morocidad, previmente reclamado por el usuario *Comerciante*.
+- **Aval reintegrable?**: un aval es reintegrable si está en estado *Vigente* y existe un reclamo *Vigente* por parte del comerciante.
 - **Detectar cuotas a reintegrar**: se detectan aquellas cuotas *Pendientes* donde la fecha actual es mayor a la fecha de vencimiento. El monto de estas cuotas será reintegrado al usuario *Comerciante* que ha hecho el reclamo.
 - **Hay cuota a reintegrar?**: si existe al menos una cuota a reintegrar entre las cuotas pendientes detectadas.
 - **Tomar primer cuota a reintegar**: se toma la primer cuota detectada para ser procesada por el reintegro.

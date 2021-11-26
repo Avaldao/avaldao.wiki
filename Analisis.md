@@ -177,7 +177,22 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 2. El sistema verifica que el desbloqueo se realice con la cuenta del usuario *Comerciante*.
 3. El sistema crea el reclamo en estado *Vigente*. El CU finaliza.
 
+### Reintegro por morocidad
+
+**Actor**: Avaldao<br>
+**Precondición**: El aval debe estar en estado *Vigente*. El aval debe tener un reclamo en estado *Vigente*. La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.<br>
+**Disparador**: El usuario presiona el botón *Reintegrar aval* desde la visualización del aval.<br>
+**Flujo principal**
+
+1. El usuario presiona el botón *Reintegrar aval* desde la visualización del aval.
+2. El sistema verifica que el reintegro se realice con la cuenta del usuario *Avaldao*.
+3. El sistema reintegra al comerciante todas las cuotas en estado *Pendiente* que han venicido.
+4. Se cierra el reclamo *Vigente*.
+5. El CU finaliza.
+
 **Flujos alternativos**
+
+5.1. El sistema coloca el aval en estado *Finalizado* si el aval no tiene cuotas pendientes. El CU finaliza.<br>
 
 **Excepciones**
 
