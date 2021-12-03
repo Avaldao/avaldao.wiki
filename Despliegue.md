@@ -45,6 +45,12 @@ La ejecución de Feathers debe realizarse de la siguiente manera:
 docker run --name avaldao-feathers -v /etc/avaldao/feathers/default.json:/usr/src/app/config/default.json:rw -v /etc/avaldao/feathers/.env:/usr/src/app/.env:rw -v /etc/avaldao/feathers/.env:/usr/src/app/config/.env:rw -p 7030:3030/tcp --net avaldao_default --restart always --expose 3030/tcp -e 'NODE_VERSION=10.21.0' -e 'YARN_VERSION=1.22.4' -d acdi/avaldao-feathers:latest
 ```
 
+Para reinicar el contenedor de Feathers, debe ejecutarse lo siguiente:
+
+```
+docker restart avaldao-feathers
+```
+
 ### Despliegue de nuevas versiones en testing
 Los repositorios de la dapp y feathers cuentan con [actions](https://github.com/features/actions) que automatizan el proceso de generación de nuevas imágenes y el despliegue en algunos casos.  
 En el caso de la *dapp*, los **push sobre la rama master** disparan un action que se encarga de armar el build de testing y dejarlo disponible en https://beta.avaldao.com. Es importante que las variables de entorno del archivo *envs/testing.env* que se encuentra en el repositorio de la dapp, se encuentren actualizadas, ya que las mismas se utilizan en el momento de la construcción de los archivos a servir.
