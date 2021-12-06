@@ -12,8 +12,8 @@ En esta sección se describen los distintos procesos de Avaldao.
 - **Aceptar solicitud de aval**: la solicitud es aceptada y se habilita el aval para ser completado.
 - **Completar aval**: el aval es completado con las direcciones públicas de los usuarios *Comerciante* y *Avalado*.
 - **Existen fondos?**: el aval puede firmarse por parte de *Avaldao* una vez que el fondo de garantía cuente con el monto suficiente para cubrir el pago. Esta actividad debe realizarse de manera automática, impidiendo firmar si no existen suficientes fondos.
+- **Firmar conformidad de aval**: los usuarios *Solicitante*, *Comerciante*, *Avalado* y *Avaldao* (en última instancia) firman con sus claves privadas el aval completado.
 - **Bloquear fondos**: los fondos necesarios para el aval se bloquean en el fondo de garantía.
-- **Firmar conformidad de aval**: los usuarios *Solicitante*, *Comerciante*, *Avalado* y *Avaldao* (en última instancia) firman con sus claves privadas el aval completado. Con la firma de los 4 usuarios se bloquea el monto del aval en el fondo de garantía.
 
 ## Proceso de reclamo de reintegro por morocidad
 
