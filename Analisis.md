@@ -166,7 +166,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 2.1. El sistema cancela el desbloqueo de fondos de cuota porque no es ejecutado por el *Solicitante*. El CU finaliza.<br>
 
-### Reclamar reintegro por morocidad
+### Reclamar reintegro por morosidad
 
 **Actor**: Comerciante<br>
 **Precondición**: El aval debe estar en estado *Vigente*. El aval no debe tener un reclamo en estado *Vigente*. La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.<br>
@@ -177,7 +177,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 2. El sistema verifica que el desbloqueo se realice con la cuenta del usuario *Comerciante*.
 3. El sistema crea el reclamo en estado *Vigente*. El CU finaliza.
 
-### Reintegro por morocidad
+### Reintegro por morosidad
 
 **Actor**: Avaldao<br>
 **Precondición**: El aval debe estar en estado *Vigente*. El aval debe tener un reclamo en estado *Vigente*. La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.<br>

@@ -13,8 +13,8 @@ Dentro de la *Etapa 1*, se prioriza el desarrollo de los siguientes casos de uso
     - CU: *Desbloquear automáticamente fondos de cuota de aval*
     - CU: *Desbloquear manualmente fondos de cuota de aval*
 - Epic 3: Reintegro de fondos
-    - CU: *Reclamar reintegro por morocidad*
-    - CU: *Ejecutar reintegro por morocidad*
+    - CU: *Reclamar reintegro por morosidad*
+    - CU: *Ejecutar reintegro por morosidad*
 - Epic 4: Solicitud de aval
     - CU: *Registrar solicitante*
     - CU: *Solicitar aval*

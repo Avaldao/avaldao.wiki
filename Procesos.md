@@ -15,22 +15,22 @@ En esta sección se describen los distintos procesos de Avaldao.
 - **Firmar conformidad de aval**: los usuarios *Solicitante*, *Comerciante*, *Avalado* y *Avaldao* (en última instancia) firman con sus claves privadas el aval completado.
 - **Bloquear fondos**: los fondos necesarios para el aval se bloquean en el fondo de garantía.
 
-## Proceso de reclamo de reintegro por morocidad
+## Proceso de reclamo de reintegro por morosidad
 
-![Proceso de reclamo de reintegro por morocidad](images/proceso-de-reclamo-de-reintegro-por-morocidad.svg)
+![Proceso de reclamo de reintegro por morosidad](images/proceso-de-reclamo-de-reintegro-por-morosidad.svg)
 
-- **Reclamar reintegro por morocidad**: el *Comerciante* inicia el reclamo de reintegro por morocidad al no recibir el pago por parte del *Avalado* de un aval.
+- **Reclamar reintegro por morosidad**: el *Comerciante* inicia el reclamo de reintegro por morosidad al no recibir el pago por parte del *Avalado* de un aval.
 - **Aval reclamable?**: el sistema verifica si el aval es apto para que sea reclamado. Las reglas son las siguientes:
     - El aval debe estar en estado *Vigente*.
     - El aval no debe tener un reclamo en estado *Vigente*.
     - La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.
 - **Crear reclamo para el aval**: el sistema crea un nuevo reclamo *Vigente* para el aval. Esto significa que los fondos no se desbloquearán de manera automática y se requerirá del desbloqueo manual.
 
-## Proceso de reintegro por morocidad
+## Proceso de reintegro por morosidad
 
-![Proceso de reintegro por morocidad](images/proceso-de-reintegro-por-morocidad.svg)
+![Proceso de reintegro por morosidad](images/proceso-de-reintegro-por-morosidad.svg)
 
-- **Ejecutar reintegro por morocidad**: el usuario *Avaldao* ejecuta el reintegro por morocidad, previmente reclamado por el usuario *Comerciante*.
+- **Ejecutar reintegro por morosidad**: el usuario *Avaldao* ejecuta el reintegro por morosidad, previmente reclamado por el usuario *Comerciante*.
 - **Aval reintegrable?**: un aval es reintegrable si está en estado *Vigente* y existe un reclamo *Vigente* por parte del comerciante.
 - **Detectar cuotas a reintegrar**: se detectan aquellas cuotas *Pendientes* donde la fecha actual es mayor a la fecha de vencimiento. El monto de estas cuotas será reintegrado al usuario *Comerciante* que ha hecho el reclamo.
 - **Hay cuota a reintegrar?**: si existe al menos una cuota a reintegrar entre las cuotas pendientes detectadas.
@@ -66,7 +66,7 @@ En esta sección se describen los distintos procesos de Avaldao.
 - **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
 - **Existe reclamo?**: determina si el aval cuenta con un reclamo *Vigente*.
 - **Existe cuota en mora?**: determina si existe al menos una cuota *Pendiente* y la fecha actual es mayor a la fecha de vencimiento.
-- **Cerrar reclamo por morocidad**: el reclamo vigente sobre el aval es cerrado.
+- **Cerrar reclamo por morosidad**: el reclamo vigente sobre el aval es cerrado.
 
 ## Ejemplos
 
