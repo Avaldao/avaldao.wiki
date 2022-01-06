@@ -66,10 +66,10 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 **Actor**: Solicitante<br>
 **Precondición**: Ninguna <br>
-**Disparador**: El usuario presiona el botón *Solicitar nuevo aval*.<br>
+**Disparador**: El usuario presiona el botón *Solicitar aval*.<br>
 **Flujo principal**
 
-1. El usuario presiona el botón *Solicitar nuevo aval*.
+1. El usuario presiona el botón *Solicitar aval*.
 2. El sistema presenta un formulario para los datos del aval a solicitar.
 3. El usuario completa cada uno de los campos requeridos y presiona el botón *Solicitar*.
 4. El sistema valida que los datos ingresados sean correctos.
