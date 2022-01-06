@@ -62,6 +62,68 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 **Excepciones**
 
+### Solicitar aval
+
+**Actor**: Solicitante<br>
+**Precondición**: Ninguna <br>
+**Disparador**: El usuario presiona el botón *Solicitar nuevo aval*.<br>
+**Flujo principal**
+
+1. El usuario presiona el botón *Solicitar nuevo aval*.
+2. El sistema presenta un formulario para los datos del aval a solicitar.
+3. El usuario completa cada uno de los campos requeridos y presiona el botón *Solicitar*.
+4. El sistema valida que los datos ingresados sean correctos.
+5. El sistema valida que el usuario se encuentre autenticado.
+6. El sistema presenta el aval con su nuevo estado. El CU finaliza.
+
+**Flujos alternativos**
+4.1. El sistema detecta que los datos ingresados son incorrectos y advierte del error.<br>
+5.1. Si el usuario no se encuentra autenticado, se le requerirá que se autentique conectando la wallet y firmando un mensaje antes de procesar la solicitud.<br>
+
+**Excepciones**
+3.1. El usuario presiona el botón *Cancelar*. El CU finaliza.<br>
+6.1. El sistema no puede solicitar el aval e informa al usuario de esta situación. El CU finaliza.<br>
+
+
+### Aceptar solicitud de aval
+
+**Actor**: Avaldao<br>
+**Precondición**: El Solicitante tiene que haber hecho la solicitud del aval<br>
+**Disparador**: El usuario presiona el botón *Visualizar aval*.<br>
+**Flujo principal**
+
+1. El usuario presiona el botón *Visualizar aval*.
+2. El sistema presenta los datos del aval indicando que el mismo se encuentra solicitado y pendiente de aceptación. Muestra también el botón *Aceptar* para aceptar la solicitud.
+3. El usuario presiona el botón *Aceptar*.
+4. El sistema valida que el usuario se encuentre autenticado.
+5. El sistema presenta el aval con su nuevo estado. El CU finaliza.
+
+**Flujos alternativos**
+4.1. Si el usuario no se encuentra autenticado, se le requerirá que se autentique conectando la wallet y firmando un mensaje antes de procesar la solicitud.<br>
+
+**Excepciones**
+5.1. El sistema no puede actualizar el aval e informa al usuario de esta situación. El CU finaliza.<br>
+
+
+### Rechazar solicitud de aval
+
+**Actor**: Avaldao<br>
+**Precondición**: El Solicitante tiene que haber hecho la solicitud del aval<br>
+**Disparador**: El usuario presiona el botón *Visualizar aval*.<br>
+**Flujo principal**
+
+1. El usuario presiona el botón *Visualizar aval*.
+2. El sistema presenta los datos del aval indicando que el mismo se encuentra solicitado y pendiente de aceptación. Muestra también el botón *Rechazar* para rechazar la solicitud.
+3. El usuario presiona el botón *Rechazar*.
+4. El sistema valida que el usuario se encuentre autenticado.
+5. El sistema presenta el aval con su nuevo estado. El CU finaliza.
+
+**Flujos alternativos**
+4.1. Si el usuario no se encuentra autenticado, se le requerirá que se autentique conectando la wallet y firmando un mensaje antes de procesar la solicitud.<br>
+
+**Excepciones**
+5.1. El sistema no puede actualizar el aval e informa al usuario de esta situación. El CU finaliza.<br>
+
 
 ### Completar contrato de aval
 
