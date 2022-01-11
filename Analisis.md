@@ -10,6 +10,41 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ![Casos de uso](images/casos-de-uso.svg)
 
+### Registrar usuario
+
+**Actor**: Anónimo<br>
+**Precondición**: El usuario anónimo no está registrado en el sistema a través de su wallet.<br>
+**Disparador**: El usuario presiona el botón *Registrarme* desde el menú principal.<br>
+**Flujo principal**
+
+1. El sistema presenta un formulario para registrar al usuario con los siguientes datos: nombre, email, URL de red social y avatar.
+2. El usuario presiona el botón *Guardar*.
+3. El sistema valida que los datos ingresados sean correctos.
+4. El sistema almacena los datos del usuario, identificándolo con la dirección de la wallet del usuario. El CU finaliza.
+
+**Flujos alternativos**
+
+2.1. El usuario presiona el botón *Cancelar* y el sistema vuelve a la página principal. El CU finaliza.<br>
+
+### Editar usuario
+
+**Actor**: Avaldao<br>
+**Precondición**: -<br>
+**Disparador**: El usuario presiona el botón *Editar* sobre el usuario desde el listado de usuarios del sistema.<br>
+**Flujo principal**
+
+1. El sistema presenta un formulario para edición de usuario con los siguientes datos: nombre, email, URL de red social, avatar y roles.
+2. El usuario presiona el botón *Guardar*.
+3. El sistema valida que los datos ingresados sean correctos.
+4. El sistema almacena los datos del usuario editado.
+5. El CU finaliza.
+
+**Flujos alternativos**
+
+5.1. Si se editaron los roles del usuario, el sistema solicita firmar la operación con la wallet del usuario.<br>
+5.2. El usuario firma la operación en la wallet.<br>
+5.3. El sistema almacena los roles del usuario en el contrato principal de Avaldao de la blockchain.
+
 ### Listar contratos de aval
 
 **Actor**: Solicitante, Comerciante, Avalado, Avaldao, Anónimo e Inversor.<br>
@@ -21,10 +56,6 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 2. El sistema presenta un listado con todos los avales registrados, visualizando la siguiente información por cada aval: proyecto, propósito, monto, estado, firmas de los usuarios *Avaldao*, *Solicitante*, *Comerciante* y *Avalado*.
 3. EL sistema presenta las siguientes acciones por cada aval: *Visualizar*, *Completar* y *Firmar*.
 4. El CU finaliza.
-
-**Flujos alternativos**
-
-**Excepciones**
 
 ### Visualizar contrato de aval
 
@@ -42,10 +73,6 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 6. El sistema presenta el botón *Volver* para volver al listado de avales.
 7. El CU finaliza.
 
-**Flujos alternativos**
-
-**Excepciones**
-
 ### Visualizar balance de Fondo de Garantía
 
 **Actor**: Solicitante, Comerciante, Avalado, Avaldao, Anónimo e Inversor.<br>
@@ -57,11 +84,6 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 2. El sistema presenta el monto en dólares del fondo de garantía, equivalente a la suma de los montos en dólares de cada token que lo compone.
 3. EL sistema presenta cada token que compone el fondo de garantía, mostrando para cada uno el monto, símbolo y monto en dólares.
 4. El CU finaliza.
-
-**Flujos alternativos**
-
-**Excepciones**
-
 
 ### Completar contrato de aval
 
@@ -193,8 +215,6 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Flujos alternativos**
 
 5.1. El sistema coloca el aval en estado *Finalizado* si el aval no tiene cuotas pendientes. El CU finaliza.<br>
-
-**Excepciones**
 
 ### Ingresar fondos
 
