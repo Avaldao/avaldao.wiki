@@ -45,6 +45,8 @@ Hay diferentes opciones para implementar este caso de uso, las cuales se listan 
 - *Ventajas*: Se utilizaría una única app para el manejo de credenciales.
 - *Desventajas*: La app *aidi* [no cuenta con esta funcionalidad](https://docs.didi.org.ar/docs/aidi/aidi-descripcion#%C2%BFqu%C3%A9-se-puede-hacer-con-aidi), por lo que habría que implementarla; No se cuenta con la información de cuotas para precargar los datos de la credencial.
 
+---
+
 2. El *Comerciante* emite la credencial de pago desde la web del emisor de credenciales con una carga manual.
 
 ![Diseño Opción 2](etapa2/images/disenio-opcion-2.svg)
@@ -52,9 +54,13 @@ Hay diferentes opciones para implementar este caso de uso, las cuales se listan 
 - *Ventajas*: No se deberían implementar nuevas funcionalidades.
 - *Desventajas*: Implica utilizar otro sistema; Se debe analizar si una única instalación de emisor soporta múltiples emisores con usuarios distintos ya que se necesita un emisor por comerciante; No se cuenta con la información de cuotas para precargar los datos de la credencial.
 
+---
+
 3.  El *Comerciante* emite la credencial de pago desde la dapp de Avaldao firmando un mensaje off chain con su wallet (EIP-712) que certifica que el Avalado ha pagado la cuota. Dicho mensaje se enviaría a un backend para comprobar que sea el comerciante quien realmente firmó el mensaje y desde allí se conectaría con el API del Emisor para crear la credencial verificable.
 
 ![Diseño Opción 3](etapa2/images/disenio-opcion-3.svg)
 
 - *Ventajas*: El usuario continúa utilizando el sistema Avaldao; Se cuenta con la información de cuotas para precargar los datos de la credencial. 
 - *Desventajas*: Se debe implementar la funcionalidad.
+
+---
