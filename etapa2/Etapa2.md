@@ -6,7 +6,7 @@ En este apartado se detallan los aspectos de análisis y diseño de la segunda e
 
 AVALDAO para avanzar hacia un proceso de descentralización requiere que tanto los Avalados como los Comercios tengan construidos una reputación sobre su identidad a fin de que se puedan entregar Avales sin la necesidad de una intermediación portadora de conocimiento de las partes intervinientes.
 
-Un *Sistema de Reputación de Confianza Crediticia* debería permitir no solamente contener antecedentes financieros sino también la posibilidad de acumular reputación de otra índole, por ejemplo, de conocimientos adquiridos (Ej. asistencia/aprobación a cursos de educación financiera) o de prácticas / tecnologías productivas aplicadas en su negocio. Esto último es muy relevante en producciones agrícolas expuestas a los riesgos climáticos. Las personas podrían acumular información por ejemplo de contar con sistemas de riego o con seguros climáticos y por lo tanto mostrar que su exposición al riego climático es menor, limitando el riesgo de insolvencia.
+Un *Sistema de Reputación de Confianza Crediticia* debería permitir no solamente contener antecedentes financieros sino también la posibilidad de acumular reputación de otra índole, por ejemplo, de conocimientos adquiridos (Ej. asistencia/aprobación a cursos de educación financiera) o de prácticas / tecnologías productivas aplicadas en su negocio. Esto último es muy relevante en producciones agrícolas expuestas a los riesgos climáticos. Las personas podrían acumular información, por ejemplo contar con sistemas de riego o con seguros climáticos y por lo tanto mostrar que su exposición al riesgo climático es menor, limitando el riesgo de insolvencia.
 
 ## PRINCIPIOS
 
@@ -24,7 +24,7 @@ En la primer etapa es el *Solicitante* quien obra de nexo y aporta el conocimien
 
 Los issues de esta etapa se encuentran registrados en el [Milestone Etapa 2: Reputación](https://github.com/ACDI-Argentina/avaldao/milestone/7).
 
-Esta documentación se encuentra temporalmente apartada de la documentación principal y se irá uniendo a la misma en cuanto se tengan definiciones más concretas.
+> Esta documentación se encuentra temporalmente apartada de la documentación principal y se irá uniendo a la misma en cuanto se tengan definiciones más concretas.
 
 ## REQUERIMIENTOS
 
@@ -45,7 +45,7 @@ En esta etapa se requiere de la construcción de un *Sistema de Reputación de C
 
 La credencial verificable puede ser de diferentes tipos. Un tipo de credencial es aquella que comprueba que el Avalado ha pagado una cuota de un aval. Otros tipos de credenciales se irán incorporando al sistema.
 
-El Avalado emite una solicitud de credencial de cumplimiento de pago y el Comerciante emite una credencial verificable sobre el pago de una cuota del Avalado. Esta credencial verificable es recibida por el usuario Avalado y le sirve para construir su reputación crediticia, útil para presentarla como prueba de cumplimiento de pago ante otros comerciantes.
+El Avalado realiza una solicitud de credencial de cumplimiento de pago y el Comerciante emite una credencial verificable sobre el pago de una cuota del Avalado. Esta credencial verificable es recibida por el usuario Avalado y le sirve para construir su reputación crediticia, útil para presentarla como prueba de cumplimiento de pago ante otros comerciantes.
 
 ### Casos de uso
 
@@ -109,7 +109,7 @@ Hay diferentes opciones para integrar Avaldao con DIDI e implementar estos caso 
 ![Diseño Opción 1](etapa2/images/disenio-opcion-1.svg)
 
 - *Ventajas*: Se utilizaría una única app para el manejo de credenciales.
-- *Desventajas*: La app *aidi* [no cuenta con estas funcionalidades](https://docs.didi.org.ar/docs/aidi/aidi-descripcion#%C2%BFqu%C3%A9-se-puede-hacer-con-aidi), por lo que habría que implementarlas; No se cuenta directamente con la información de cuotas para precargar los datos de la credencial de pago (infrmación de Avaldao).
+- *Desventajas*: La app *aidi* [no cuenta con estas funcionalidades](https://docs.didi.org.ar/docs/aidi/aidi-descripcion#%C2%BFqu%C3%A9-se-puede-hacer-con-aidi), por lo que habría que implementarlas; No se cuenta directamente con la información de cuotas para precargar los datos de la credencial de pago (información de Avaldao).
 
 ---
 
@@ -118,7 +118,7 @@ Hay diferentes opciones para integrar Avaldao con DIDI e implementar estos caso 
 ![Diseño Opción 2](etapa2/images/disenio-opcion-2.svg)
 
 - *Ventajas*: Con un mismo emisor se podrían generar credenciales desde distintos comerciantes si el emisor lo soporta.
-- *Desventajas*: Implica utilizar otro sistema; Se debe analizar si una única instalación de emisor soporta múltiples emisores con usuarios distintos ya que se necesita un emisor por comerciante; No se cuenta directamente con la información de cuotas para precargar los datos de la credencial de pago (infrmación de Avaldao).
+- *Desventajas*: Implica utilizar otro sistema; Se debe analizar si una única instalación de emisor soporta múltiples emisores con usuarios distintos ya que se necesita un emisor por comerciante; No se cuenta directamente con la información de cuotas para precargar los datos de la credencial de pago (información de Avaldao).
 
 ---
 
