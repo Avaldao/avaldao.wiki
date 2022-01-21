@@ -100,7 +100,7 @@ A continuación se enumeran los casos de uso con un nivel de detalle alto ya que
 
 2.1. El sistema informa al usuario que la credencial es inválida. El CU finaliza.
 
-### Diseño e implementación
+### Diseño
 
 Hay diferentes opciones para integrar Avaldao con DIDI e implementar estos caso de uso, las cuales se listan a continuación. Se asume que la validación de credenciales verificables ya está implementada en AiDi. 
 
