@@ -8,4 +8,4 @@
 * [Preguntas](Preguntas)
 * [Despliegue](Despliegue)
 * [Releases](Releases)
-* [Etapa 2](etapa2/Etapa2)
+* [Proyecto DIDI](etapa2/Etapa2)

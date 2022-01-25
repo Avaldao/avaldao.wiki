@@ -1,4 +1,4 @@
-# Etapa 2: Reputación
+# Etapa 2: Proyecto DIDI
 
 En este apartado se detallan los aspectos de análisis y diseño de la segunda etapa del proyecto, la cual consta de integrar el sistema de *Avaldao* con un *Sistema de Reputación de Confianza Crediticia*.
 
