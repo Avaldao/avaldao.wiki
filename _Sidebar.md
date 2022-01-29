@@ -5,7 +5,6 @@
 * [Diseño](Disenio)
 * [Arquitectura](Arquitectura)
 * [Planificación](Planificacion)
-* [Preguntas](Preguntas)
 * [Despliegue](Despliegue)
 * [Releases](Releases)
 * [Proyecto DIDI](etapa2/Etapa2)

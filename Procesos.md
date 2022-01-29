@@ -9,8 +9,7 @@ En esta sección se describen los distintos procesos de Avaldao.
 - **Solicitar aval**: se describe el proyecto, a quién se va a beneficiar, por qué se requiere un aval, qué se requiere adquirir, montos estimados, etc.
 - **Evaluar solicitud de aval**: se evalúa si la solicitud de aval es apta para el sistema.
 - **Rechazar solicitud de aval**: la solicitud es rechazada y por lo tanto es descartada.
-- **Aceptar solicitud de aval**: la solicitud es aceptada y se habilita el aval para ser completado.
-- **Completar aval**: el aval es completado con las direcciones públicas de los usuarios *Comerciante* y *Avalado*.
+- **Aceptar solicitud de aval**: la solicitud es aceptada y se habilita el aval para ser firmado.
 - **Existen fondos?**: el aval puede firmarse por parte de *Avaldao* una vez que el fondo de garantía cuente con el monto suficiente para cubrir el pago. Esta actividad debe realizarse de manera automática, impidiendo firmar si no existen suficientes fondos.
 - **Firmar conformidad de aval**: los usuarios *Solicitante*, *Comerciante*, *Avalado* y *Avaldao* (en última instancia) firman con sus claves privadas el aval completado.
 - **Bloquear fondos**: los fondos necesarios para el aval se bloquean en el fondo de garantía.

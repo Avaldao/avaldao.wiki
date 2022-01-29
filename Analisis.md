@@ -17,7 +17,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Disparador**: El usuario presiona el botón *Registrarme* desde el menú principal.<br>
 **Flujo principal**
 
-1. El sistema presenta un formulario para registrar al usuario con los siguientes datos: nombre, email, URL de red social y avatar.
+1. El sistema presenta un formulario para registrar al usuario con los siguientes datos: address, nombre, email, URL de red social y avatar.
 2. El usuario presiona el botón *Guardar*.
 3. El sistema valida que los datos ingresados sean correctos.
 4. El sistema almacena los datos del usuario, identificándolo con la dirección de la wallet del usuario. El CU finaliza.
@@ -33,7 +33,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Disparador**: El usuario presiona el botón *Editar* sobre el usuario desde el listado de usuarios del sistema.<br>
 **Flujo principal**
 
-1. El sistema presenta un formulario para edición de usuario con los siguientes datos: nombre, email, URL de red social, avatar y roles.
+1. El sistema presenta un formulario para edición de usuario con los siguientes datos: address, nombre, email, URL de red social, avatar y roles.
 2. El usuario presiona el botón *Guardar*.
 3. El sistema valida que los datos ingresados sean correctos.
 4. El sistema almacena los datos del usuario editado.
@@ -54,7 +54,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 1. El usuario ingresa a la pantalla principal de la aplicación.
 2. El sistema presenta un listado con todos los avales registrados, visualizando la siguiente información por cada aval: proyecto, propósito, monto, estado, firmas de los usuarios *Avaldao*, *Solicitante*, *Comerciante* y *Avalado*.
-3. EL sistema presenta las siguientes acciones por cada aval: *Visualizar*, *Completar* y *Firmar*.
+3. El sistema presenta las siguientes acciones por cada aval: *Visualizar*.
 4. El CU finaliza.
 
 ### Visualizar contrato de aval
@@ -66,10 +66,9 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 1. El usuario presiona el botón *Visualizar* sobre el aval listado.
 2. El sistema presenta un formulario de solo lectura del aval con los siguientes datos: proyecto, propósito, causa, adquisición, beneficiarios, monto, estado, dirección pública y firma de los usuarios *Avaldao*, *Solicitante*, *Comerciante* y *Avalado*. Se presenta un listado de las cuotas, cada una de las cuales presenta el número, estado, monto, fecha de vencimiento y fecha de desbloqueo. También debe presentarse el listado de reclamos con su número y estado.
-3. El sistema presenta el botón *Completar* si el aval está en estado *Aceptado* y el usuario autenticado es el *Solictante*.
-4. El sistema presenta el botón *Firmar* si el aval está en estado *Completado* y usuario autenticado es el *Solictante*, *Comerciante* o *Avalado*, o es el usuario *Avaldao* y el resto de los usuarios ya han firmado.
-5. El sistema presenta el botón *Reclamar*. *Deshabilitado por el momento*.
-6. El sistema presenta el botón *Desbloquear cuota*.
+3. El sistema presenta el botón *Firmar* si el aval está en estado *Aceptado* y usuario autenticado es el *Solictante*, *Comerciante* o *Avalado*, o es el usuario *Avaldao* y el resto de los usuarios ya han firmado.
+4. El sistema presenta el botón *Reclamar*. *Deshabilitado por el momento*.
+5. El sistema presenta el botón *Desbloquear cuota*.
 6. El sistema presenta el botón *Volver* para volver al listado de avales.
 7. El CU finaliza.
 
@@ -93,7 +92,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Flujo principal**
 
 1. El usuario presiona el botón *Solicitar aval*.
-2. El sistema presenta un formulario para los datos del aval a solicitar.
+2. El sistema presenta un formulario para los datos del aval a solicitar: proyecto, propósito, por qué, adquisición, beneficiarios, monto, cuotas, dirección del usuario Avaldao, dirección del usuario Comerciante y dirección del usuario Avalado.
 3. El usuario completa cada uno de los campos requeridos y presiona el botón *Solicitar*.
 4. El sistema valida que los datos ingresados sean correctos.
 5. El sistema valida que el usuario se encuentre autenticado.
@@ -119,14 +118,11 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 2. El sistema presenta los datos del aval indicando que el mismo se encuentra solicitado y pendiente de aceptación. Muestra también el botón *Aceptar* para aceptar la solicitud.
 3. El usuario presiona el botón *Aceptar*.
 4. El sistema valida que el usuario se encuentre autenticado.
-5. El sistema presenta el aval con su nuevo estado. El CU finaliza.
-
-**Flujos alternativos**
-4.1. Si el usuario no se encuentra autenticado, se le requerirá que se autentique conectando la wallet y firmando un mensaje antes de procesar la solicitud.<br>
+5. El sistema almacena el contrato de aval con los datos cargados en la blockchain, colocándolo en estado *Aceptado*.
+6. El sistema presenta el aval con su nuevo estado. El CU finaliza.
 
 **Excepciones**
 5.1. El sistema no puede actualizar el aval e informa al usuario de esta situación. El CU finaliza.<br>
-
 
 ### Rechazar solicitud de aval
 
@@ -139,49 +135,20 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 2. El sistema presenta los datos del aval indicando que el mismo se encuentra solicitado y pendiente de aceptación. Muestra también el botón *Rechazar* para rechazar la solicitud.
 3. El usuario presiona el botón *Rechazar*.
 4. El sistema valida que el usuario se encuentre autenticado.
-5. El sistema presenta el aval con su nuevo estado. El CU finaliza.
-
-**Flujos alternativos**
-4.1. Si el usuario no se encuentra autenticado, se le requerirá que se autentique conectando la wallet y firmando un mensaje antes de procesar la solicitud.<br>
+5. El sistema almacena el aval con el estado *Rechazado*.
+6. El sistema presenta el aval con su nuevo estado. El CU finaliza.
 
 **Excepciones**
 5.1. El sistema no puede actualizar el aval e informa al usuario de esta situación. El CU finaliza.<br>
 
-
-### Completar contrato de aval
-
-**Actor**: Solicitante<br>
-**Precondición**: El Solicitante tiene que haber hecho la solicitud del aval y Avaldao la tiene que haber aceptado.<br>
-**Disparador**: El usuario presiona el botón *Completar* sobre el aval aceptado.<br>
-**Flujo principal**
-
-1. El usuario presiona el botón *Completar* sobre el aval aceptado.
-2. El sistema presenta un formulario para completar el aval con los siguientes datos: dirección pública de la wallet del Comerciante, dirección pública de la wallet del Avalado.
-3. El usuario presiona el botón *Completar*.
-4. El sistema valida que los datos ingresados sean correctos.
-5. El sistema solicita firmar la operación con la wallet del usuario.
-6. El usuario firma la operación en la wallet.
-7. El sistema almacena el contrato de aval con los datos cargados en la blockchain, colocándolo en estado *Completado*.
-8. El sistema presenta el aval con su nuevo estado. El CU finaliza.
-
-**Flujos alternativos**
-
-4.1. El sistema detecta que los datos ingresados son incorrectos y advierte del error.<br>
-
-**Excepciones**
-
-3.1. El usuario presiona el botón *Cancelar*. El CU finaliza.<br>
-6.1. El usuario rechaza la firma de la operación. El CU finaliza.<br>
-7.1. El sistema no puede confirmar la transacción en la blockchain. El CU finaliza.<br>
-
 ### Firmar conformidad de contrato de aval
 
 **Actor**: Solicitante, Comerciante, Avalado y Avaldao<br>
-**Precondición**: El Solicitante tiene que haber completado el aval aceptado. El usuario Avaldao solo puede firmar una vez que los usuarios Solicitante, Comerciante y Avalado hayan firmado.<br>
-**Disparador**: El usuario presiona el botón *Firmar* sobre el aval completado.<br>
+**Precondición**: Avaldao tiene que haber aceptado el aval. El usuario Avaldao solo puede firmar una vez que los usuarios Solicitante, Comerciante y Avalado hayan firmado.<br>
+**Disparador**: El usuario presiona el botón *Firmar* sobre el aval aceptado.<br>
 **Flujo principal**
 
-1. El usuario presiona el botón *Firmar* sobre el aval completado.
+1. El usuario presiona el botón *Firmar* sobre el aval aceptado.
 2. El sistema solicita firmar el aval con la wallet del usuario, presentando los siguientes datos del aval: identificación, CID de IPFS, dirección del Solitante, dirección del Comerciante, dirección del Avalado y dirección de Avaldao.
 3. El usuario firma off chain el aval en la wallet. Esta operación no tiene costo de RBTC.
 4. El sistema almacena la firma del aval en la base de datos off chain.
