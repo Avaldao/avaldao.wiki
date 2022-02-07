@@ -55,3 +55,56 @@ Una vez que todos los usuarios firman off chain el aval, se firma el aval on cha
 La secuencia de estas operaciones se visualiza a continuación:
 
 ![Secuencia de firma de conformidad de aval](images/secuencia-firma-conformidad-aval.svg)
+
+## Desbloqueo automático de fondos
+
+El desbloqueo automáticos de todos lo avales se realiza ejecutando el método `Avaldao.sol#unlockFunds()` con la cuenta de un usuario con rol de `Avaldao`.
+
+Para ejecutar dicho método puede ejecutarse el siguiente comando dentro del proyecto:
+
+```
+npm run rsk-regtest:desbloquear-fondos
+```
+
+Esta ejecución puede realizarse manualmente en cualquier momento, o hacerse periódicamente (por ejemplo, una vez al mes) a través de un cron como se explica en el siguiente apartado.
+
+### Configuración de cron
+
+Para configurar el cron en un sistema operativo Linux deben realizarse las siguientes acciones:
+
+1. Hacer un clone del proyecto en una ruta deseada, por ejemplo `/home/user/dev/avaldao` e instalar las dependencias.
+
+```
+$ cd /home/user/dev/avaldao
+$ git clone https://github.com/ACDI-Argentina/avaldao-contract.git
+$ cd avaldao-contract
+$ npm install
+```
+
+2. Instalar y configurar `cron`.
+
+```
+# Before installing cron on an Ubuntu machine, update the computer’s local package index:
+$ sudo apt update
+
+# Then install cron with the following command:
+$ sudo apt install cron
+
+# You’ll need to make sure it’s set to run in the background too:
+$ sudo systemctl enable cron
+```
+
+3. Editar los crones.
+
+```
+$ crontab -e
+```
+
+Y agregar el job de desbloqueo automático de fondos de aval, para ejecutarse en este caso el primer día de cada mes a las 00:00hs.
+
+```
+# Avaldao: Desbloqueo automático de fondos.
+0 0 1 * * cd /home/user/dev/avaldao/avaldao-contract && npm run rsk-regtest:desbloquear-fondos >> /home/user/dev/avaldao_desbloqueo_automatico.log
+```
+
+La salida del script es enviada al archivo `/home/user/dev/avaldao_desbloqueo_automatico.log`.

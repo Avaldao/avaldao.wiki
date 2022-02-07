@@ -2,6 +2,51 @@
 
 En esta sección de se listan las especificaciones de las versiones liberada. Las versiones son nonmbradas siguiendo la nomenclatura de [Semantic Versioning](https://semver.org/)
 
+## v1.0.0-alpha.8
+
+### Smart contracts
+
+```
+> @acdi/avaldao-contract@1.0.0-alpha.8 rsk-testnet:deploy C:\dev\acdi\project\avaldao-contract
+> buidler deploy --network rskTestnet
+
+All contracts have already been compiled, skipping compilation.
+Network: 31 rskTestnet.
+Aragon DAO deploy.
+ - DAO: 0xaDF3fcb2C036c000255534D8DF338bd2614C672f
+ - ACL: 0xb2C9B694Aa6b0734200F5051b3C4d83008B28eA0
+Admin deploy
+ - Admin Base: 0x7e101BD460D98F83D789C290057Df136840fcf5B
+ - Admin: 0x8180acf2e8CCABd4AD09735868e567fBeaC77289
+Avaldao deploy
+ - Avaldao Base: 0x9E8031ABD6d00AE63F30Eec3c833371d0D2d7cc0
+ - Avaldao: 0x4A7Ac0780cf1E178b85210b42943aFc42F48440B
+Fondo de Garantía Vault deploy
+ - Fondo de Garantía Vault Base: 0x1519a320451d07e8A0Bd88d8072ea9A6685f7479
+ - Fondo de Garantía Vault: 0xa387FbCDeFC19B1743367055C9075494A03C793b
+Set permissions
+ - CREATE_PERMISSIONS_ROLE
+ - SET_EXCHANGE_RATE_PROVIDER_ROLE
+     - Deployer: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
+ - ENABLE_TOKEN_ROLE
+     - Deployer: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
+ - TRANSFER_ROLE
+     - Avaldao: 0x4A7Ac0780cf1E178b85210b42943aFc42F48440B
+Admin initialized
+Fondo de Garantía Vault initialized
+Avaldao initialized
+- ERC20 Tokens
+- RBTC Exchange Rate
+ - MoCState: 0x0adb40132cB0ffcEf6ED81c26A1881e214100555
+ - RoCState: 0x496eD67F77D044C8d9471fe86085Ccb5DC4d2f63
+Exchange Rate Provider deploy.
+ - ExchangeRateProvider: 0x02160Ec106A975035997e0e7B130ba61E9982E51
+Enable token funds
+ - Enable RBTC
+ - RifToken
+ - DocToken
+```
+
 ## v1.0.0-alpha.7
 
 ### Smart contracts
