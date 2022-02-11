@@ -67,7 +67,7 @@ En el caso de producción, los subdominios disponibles son los siguientes:
 
 El ambiente de producción tiene como dependencias los siguientes servicios:
 * https://users.give4forest.org Servicio de usuarios compartido por give4forest y avaldao.
-* https://ipfs.give4forest.org/ipfs/ Servicio de ipfs 
+* https://ipfs.give4forest.org Servicio de ipfs 
 
 Para el caso del servicio de feathers, el mismo utiliza una base de datos mongo, implementada con el servicio [Mongo Atlas](https://www.mongodb.com/cloud/atlas). 
 
