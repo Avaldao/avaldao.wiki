@@ -59,41 +59,43 @@ En el caso de *feathers*, los **push sobre la rama master** disparan un action q
 
 Para comprobar que versión de la dapp es la que se está utilizando actualmente, se puede consultar el siguiente link: https://beta.avaldao.com/version.html
 
-## Producción (https://avaldao.com)
+## Producción (https://dapp.avaldao.com)
 En el caso de producción, los subdominios disponibles son los siguientes:
 
-https://avaldao.com           
-https://feathers.avaldao.com
+* https://dapp.avaldao.com
+* https://feathers.avaldao.com
+
+El ambiente de producción tiene como dependencias los siguientes servicios:
+* https://users.give4forest.org Servicio de usuarios compartido por give4forest y avaldao.
+* https://ipfs.give4forest.org/ipfs/ Servicio de ipfs 
+
+Para el caso del servicio de feathers, el mismo utiliza una base de datos mongo, implementada con el servicio [Mongo Atlas](https://www.mongodb.com/cloud/atlas). 
 
 ### Despliegue de nuevas versiones en producción 
 Los repositorios de la dapp y feathers cuentan con actions que facilitan el despliegue de nuevas versiones para el ambiente productivo.  
 
-En el caso de la dapp, existe un action que se ejecuta cuando se agregan nuevos tags de la forma [0-9]+.[0-9]+.[0-9]+. El mismo se encarga de generar el build de React con la configuración del ambiente productivo (esto incluye la dirección del smart contract en RSK Mainnet) y de dejarlo disponible en el servidor de producción en un directorio cuyo nombre es igual al tag utilizado. 
-Luego tenemos un link simbólico (*/home/deployer/dapp*) que usamos para especifiar la versión que queremos que usar.  
-Al no sobreescribir el directorio con la versión previa, tenemos la posibilidad de realizar un rollback si algo salio mal.
+En el caso de la dapp, los push sobre la rama **production** disparan un action que se encarga de generar el build de React con la configuración del ambiente productivo (envs/production.env) y copiarlo al directorio */var/www/avaldao/deploys/* en el servidor de producción.Además actualiza el link simbólico /var/www/html/dapp al último build que se haya realizado.
+El resto de los builds quedan disponibles en el directorio de deploys por si es necesario ejecutar un rollback.
 
-En el caso de feathers, existe un actions que se ejecuta al crear tags de la forma [0-9]+.[0-9]+.[0-9]+
-Este se encarga de generar y subir a dockerhub imagenes con los tags utilizados en el repositorio.
-A modo de ejemplo, una imagen generada por este action será de la forma: *acdi/avaldao-feathers:1.0.0* 
-
-Actualmente los contenedores no se actualizan automáticamente en los servidores. Es necesario conectarse mediante ssh y modificar los docker-compose.yml para que referencien a las versiones deseadas.
-
-
+En el caso de feathers, los push sobre la rama **production** disparan un action que se encarga de generar la imagen *acdi/avaldao-feathers:production* y subirla a dockerhub.
+Luego es necesario conectarse mediante ssh al servidor, ejecutar un docker pull y generar nuevamente los contenedores, ya que esta parte todavia no se encuentra automatizada.
 ## Pasos para la creación de nuevos entornos
 En esta sección se describen el conjunto de pasos necesarios para dejar todos los servicios funcionado en una máquina virtual desde cero.
 
 ### Prerequisitos
-Se debe contar con una VM accesible mediante SSH, que cuente con las siguientes dependencias instaladas:
+VM con ubuntu 20 que cuente con las siguientes dependencias instaladas:
 * docker
 * docker-compose
 * Nginx
-  
-Es necesario conectarse mediante SSH a la VM, y ejecutar los siguientes pasos:
+* certbot (Necesario para dominios https)
+ 
+Conectarse mediante SSH a la VM, y ejecutar los siguientes pasos:
 1. Clonar [avaldao-docker](https://github.com/ACDI-Argentina/avaldao-docker) en el directorio ``/srv/avaldao``.
-2. Copiar la configuración necesaria para el contenedor de feathers en ``/etc/avaldao/feathers``. Esto comprende el archivo default.json y un archivo ``.env`` que contiene las credenciales de pinata y la URL de conexión a mongo atlas.
-3. Iniciar los contenedores, para eso posicionarse en ``/srv/avaldao`` y ejecutar ``docker-compose up -f {filename} -d``. Esto iniciará los contenedores y expondra en los servicios en puertos que luego serán referenciados por nginx.
+2. Copiar la configuración necesaria para el contenedor de feathers en ``/etc/avaldao/feathers``. Esto comprende el archivo default.json y un archivo ``.env`` que contiene las credenciales de pinata, la configuracion de JWT y la URL de conexión a mongo atlas. En este caso, las variables requeridas serán las siguientes: MONGO_DB,JWT_SECRET,JWT_AUDIENCE,JWT_ISSUER,PINATA_API_KEY,PINATA_SECRET_API_KEY
+3. Iniciar los contenedores, posicionandose en ``/srv/avaldao`` y ejecutando ``docker-compose -f {filename} up -d``. Esto iniciará los contenedores y expondra en los servicios en puertos que luego serán referenciados por nginx.
 4. Copiar el build de la dapp en `/var/www/html/dapp`. Por cuestiones de permisos es recomendable crear un usuario *deployer* y copiar el build en ``/home/deployer/dapp`` y luego crear un link simbolico desde la ubicación antes mencionada
-5. Copiar los archivos que se encuentran dentro del directorio *nginx*, los cuales contienen la configuración de los distintos subdominios a ``/etc/nginx/sites-available``. Editarlos en caso de que sea necesario, y luego crear links simbolicos desde ``/etc/nginx/sites-enabled`` para dejarlos disponibles. Es importante que el sitio raiz contenga una directiva root que referencie al directorio del paso 4. Por ejemplo: ``root /var/www/html/beta/dapp;``. Una vez actualizada la configuración ejecutar ``nginx -s reload`` para que tome los cambios.
-
+5. Copiar los archivos que se encuentran dentro del directorio *nginx*/{env}, los cuales contienen la configuración de los distintos subdominios a ``/etc/nginx/sites-available``. Editarlos en caso de que sea necesario, y luego crear links simbolicos desde ``/etc/nginx/sites-enabled`` para dejarlos disponibles. Es importante que el sitio raiz contenga una directiva root que referencie al directorio del paso 4. Por ejemplo: ``root /var/www/html/beta/dapp;``. Una vez actualizada la configuración ejecutar ``nginx -s reload`` para que tome los cambios.
+6. *(Opcional)* En el caso de querer exponer los servicios mediante https, ejecutar certbot para agregar los certificados.
+   
 Luego de este punto, tendremos todos los servicios ejecutandose, y accesibles desde los subdominios que hayamos creado.
 
