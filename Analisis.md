@@ -65,7 +65,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Flujo principal**
 
 1. El usuario presiona el botón *Visualizar* sobre el aval listado.
-2. El sistema presenta un formulario de solo lectura del aval con los siguientes datos: proyecto, propósito, causa, adquisición, beneficiarios, monto, estado, dirección pública y firma de los usuarios *Avaldao*, *Solicitante*, *Comerciante* y *Avalado*. Se presenta un listado de las cuotas, cada una de las cuales presenta el número, estado, monto, fecha de vencimiento y fecha de desbloqueo. También debe presentarse el listado de reclamos con su número y estado.
+2. El sistema presenta un formulario de solo lectura del aval con los siguientes datos: proyecto, objetivo, adquisición, beneficiarios, monto, estado, dirección pública y firma de los usuarios *Avaldao*, *Solicitante*, *Comerciante* y *Avalado*. Se presenta un listado de las cuotas, cada una de las cuales presenta el número, estado, monto, fecha de vencimiento y fecha de desbloqueo. También debe presentarse el listado de reclamos con su número y estado.
 3. El sistema presenta el botón *Firmar* si el aval está en estado *Aceptado* y usuario autenticado es el *Solictante*, *Comerciante* o *Avalado*, o es el usuario *Avaldao* y el resto de los usuarios ya han firmado.
 4. El sistema presenta el botón *Reclamar*. *Deshabilitado por el momento*.
 5. El sistema presenta el botón *Desbloquear cuota*.
