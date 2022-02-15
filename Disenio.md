@@ -62,8 +62,22 @@ El desbloqueo automáticos de todos lo avales se realiza ejecutando el método `
 
 Para ejecutar dicho método puede ejecutarse el siguiente comando dentro del proyecto:
 
+- Desarrollo
+
 ```
 npm run rsk-regtest:desbloquear-fondos
+```
+
+- Testing
+
+```
+npm run rsk-testnet:desbloquear-fondos
+```
+
+- Producción
+
+```
+npm run rsk-mainnet:desbloquear-fondos
 ```
 
 Esta ejecución puede realizarse manualmente en cualquier momento, o hacerse periódicamente (por ejemplo, una vez al mes) a través de un cron como se explica en el siguiente apartado.
@@ -72,12 +86,37 @@ Esta ejecución puede realizarse manualmente en cualquier momento, o hacerse per
 
 Para configurar el cron en un sistema operativo Linux deben realizarse las siguientes acciones:
 
-1. Hacer un clone del proyecto en una ruta deseada, por ejemplo `/home/user/dev/avaldao` e instalar las dependencias.
+1. Hacer un clone del proyecto en una ruta deseada, por ejemplo `/home/avaldao`.
 
 ```
-$ cd /home/user/dev/avaldao
+$ cd /home/avaldao
 $ git clone https://github.com/ACDI-Argentina/avaldao-contract.git
 $ cd avaldao-contract
+```
+
+Según el ambiente donde se ejecuta el cron, debe configurarse el *branch* de trabajo.
+
+- Desarrollo
+
+```
+git checkout master
+```
+
+- Testing
+
+```
+git checkout beta
+```
+
+- Producción
+
+```
+git checkout production
+```
+
+Por último, instalar las dependencias.
+
+```
 $ npm install
 ```
 
@@ -100,11 +139,27 @@ $ sudo systemctl enable cron
 $ crontab -e
 ```
 
-Y agregar el job de desbloqueo automático de fondos de aval, para ejecutarse en este caso el primer día de cada mes a las 00:00hs.
+Y agregar el job de desbloqueo automático de fondos de aval según el ambiente, para ejecutarse en este caso el primer día de cada mes a las 00:00hs.
+
+- Desarrollo
 
 ```
 # Avaldao: Desbloqueo automático de fondos.
-0 0 1 * * cd /home/user/dev/avaldao/avaldao-contract && npm run rsk-regtest:desbloquear-fondos >> /home/user/dev/avaldao_desbloqueo_automatico.log
+0 0 1 * * cd /home/avaldao/avaldao-contract && npm run rsk-regtest:desbloquear-fondos >> /home/avaldao_desbloqueo_automatico.log
 ```
 
-La salida del script es enviada al archivo `/home/user/dev/avaldao_desbloqueo_automatico.log`.
+- Testing
+
+```
+# Avaldao: Desbloqueo automático de fondos.
+0 0 1 * * cd /home/avaldao/avaldao-contract && npm run rsk-testnet:desbloquear-fondos >> /home/avaldao_desbloqueo_automatico.log
+```
+
+- Producción
+
+```
+# Avaldao: Desbloqueo automático de fondos.
+0 0 1 * * cd /home/avaldao/avaldao-contract && npm run rsk-mainnet:desbloquear-fondos >> /home/avaldao_desbloqueo_automatico.log
+```
+
+La salida del script es enviada al archivo `/home/avaldao_desbloqueo_automatico.log`.

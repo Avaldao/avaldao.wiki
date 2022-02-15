@@ -13,17 +13,17 @@ En esta sección de se listan las especificaciones de las versiones liberada. La
 All contracts have already been compiled, skipping compilation.
 Network: 31 rskTestnet.
 Aragon DAO deploy.
- - DAO: 0xaDF3fcb2C036c000255534D8DF338bd2614C672f
- - ACL: 0xb2C9B694Aa6b0734200F5051b3C4d83008B28eA0
+ - DAO: 0x13eE7574c074672f6D03FF3E46498C446FCa8492
+ - ACL: 0x2Ef99c0D20552573D6A0C4719d58fAA58683918D
 Admin deploy
- - Admin Base: 0x7e101BD460D98F83D789C290057Df136840fcf5B
- - Admin: 0x8180acf2e8CCABd4AD09735868e567fBeaC77289
+ - Admin Base: 0x23A6727FbA0bE164c30E20c3870124b7A4a7B3B5
+ - Admin: 0x82A91DD791a00F5C9b8AfC24D7B66e62a3B340c2
 Avaldao deploy
- - Avaldao Base: 0x9E8031ABD6d00AE63F30Eec3c833371d0D2d7cc0
- - Avaldao: 0x4A7Ac0780cf1E178b85210b42943aFc42F48440B
+ - Avaldao Base: 0xe759B1C00f7A7D861E48d2df50226050Ad6a238A
+ - Avaldao: 0xF3DC026B103EeEB4df54806E325Ce1C16cBB5Ed0
 Fondo de Garantía Vault deploy
- - Fondo de Garantía Vault Base: 0x1519a320451d07e8A0Bd88d8072ea9A6685f7479
- - Fondo de Garantía Vault: 0xa387FbCDeFC19B1743367055C9075494A03C793b
+ - Fondo de Garantía Vault Base: 0xacAfF6C2Ab7A421202D7103F382eD6Bf65035857
+ - Fondo de Garantía Vault: 0x544769F1D5c707A504ea4EC017c8FBa751E52799
 Set permissions
  - CREATE_PERMISSIONS_ROLE
  - SET_EXCHANGE_RATE_PROVIDER_ROLE
@@ -31,7 +31,7 @@ Set permissions
  - ENABLE_TOKEN_ROLE
      - Deployer: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
  - TRANSFER_ROLE
-     - Avaldao: 0x4A7Ac0780cf1E178b85210b42943aFc42F48440B
+     - Avaldao: 0xF3DC026B103EeEB4df54806E325Ce1C16cBB5Ed0
 Admin initialized
 Fondo de Garantía Vault initialized
 Avaldao initialized
@@ -40,7 +40,7 @@ Avaldao initialized
  - MoCState: 0x0adb40132cB0ffcEf6ED81c26A1881e214100555
  - RoCState: 0x496eD67F77D044C8d9471fe86085Ccb5DC4d2f63
 Exchange Rate Provider deploy.
- - ExchangeRateProvider: 0x02160Ec106A975035997e0e7B130ba61E9982E51
+ - ExchangeRateProvider: 0xDCB040A7DBEA97c4e2D322b847239057F0AeF475
 Enable token funds
  - Enable RBTC
  - RifToken
