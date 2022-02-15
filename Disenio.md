@@ -105,7 +105,7 @@ git checkout master
 - Testing
 
 ```
-git checkout beta
+git checkout testing
 ```
 
 - Producción
@@ -140,6 +140,8 @@ $ crontab -e
 ```
 
 Y agregar el job de desbloqueo automático de fondos de aval según el ambiente, para ejecutarse en este caso el primer día de cada mes a las 00:00hs.
+
+> Cron expressions  editor: https://crontab.guru
 
 - Desarrollo
 
