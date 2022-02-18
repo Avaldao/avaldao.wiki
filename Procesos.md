@@ -39,11 +39,13 @@ En esta sección se describen los distintos procesos de Avaldao.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente*.
 - **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
 
-## Desbloqueo automático de fondos de cuota de aval
+## Desbloqueo automático de fondos de cuota de avales
 
-![Proceso de desbloqueo automático de fondos de cuota de aval](images/proceso-de-desbloqueo-automatico-de-fondos-de-cuota-de-aval.svg)
+![Proceso de desbloqueo automático de fondos de cuota de aval](images/proceso-de-desbloqueo-automatico-de-fondos-de-cuota-de-avales.svg)
 
-- **Iniciar desbloqueo de fondos de aval de una cuota**: se inicia el desbloqueo automático del fondo de garantía de un aval por un monto equivalente a una cuota. Esto es ejecutado automáticamente por una tarea programada.
+- **Iniciar desbloqueo de fondos de avales**: se inicia el desbloqueo automático del fondo de garantía de avales por un monto equivalente a una cuota. Esto es ejecutado automáticamente por una tarea programada.
+- **Iterar por todos los avales**: se analizan todos los avales del sistema.
+- **Existe siguiente aval?**: existe un aval para analizar su desbloqueo de fondos.
 - **Aval vigente?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos está en estado *Vigente*.
 - **Aval reclamado?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos tiene algún reclamo *Vigente*. Esto significa que el comerciante inició un reclamo de reintegro de fondos al aval.
 - **Cancelar desbloqueo de fondos**: el desbloqueo de fondos es cancelado sin realizar más acciones.
