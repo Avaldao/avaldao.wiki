@@ -7,4 +7,4 @@
 * [Planificación](Planificacion)
 * [Despliegue](Despliegue)
 * [Releases](Releases)
-* [Proyecto DIDI](etapa2/Etapa2)
+* [Etapa 2](etapa2/Etapa2)
