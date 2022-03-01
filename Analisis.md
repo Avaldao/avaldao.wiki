@@ -124,10 +124,10 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 9. El CU finaliza.
 
 
-**Flujos alternativos**
+**Flujos alternativos**  
 3.1. El usuario presiona el botón *Cancelar*. El sistema descarta los cambios y el CU finaliza.<br>
 
-**Excepciones**
+**Excepciones**  
 7.1. El sistema no puede actualizar los datos del aval e informa al usuario de esta situación. El CU finaliza.<br>
 
 
@@ -145,7 +145,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 5. El sistema almacena el contrato de aval con los datos cargados en la blockchain, colocándolo en estado *Aceptado*.
 6. El sistema presenta el aval con su nuevo estado. El CU finaliza.
 
-**Excepciones**
+**Excepciones**  
 5.1. El sistema no puede actualizar el aval e informa al usuario de esta situación. El CU finaliza.<br>
 
 ### Rechazar solicitud de aval
@@ -162,7 +162,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 5. El sistema almacena el aval con el estado *Rechazado*.
 6. El sistema presenta el aval con su nuevo estado. El CU finaliza.
 
-**Excepciones**
+**Excepciones**  
 5.1. El sistema no puede actualizar el aval e informa al usuario de esta situación. El CU finaliza.<br>
 
 ### Firmar conformidad de contrato de aval
