@@ -92,7 +92,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Flujo principal**
 
 1. El usuario presiona el botón *Solicitar aval*.
-2. El sistema presenta un formulario para los datos del aval a solicitar: proyecto, propósito, por qué, adquisición, beneficiarios, monto, cuotas, dirección del usuario Avaldao, dirección del usuario Comerciante y dirección del usuario Avalado.
+2. El sistema presenta un formulario para los datos del aval a solicitar: proyecto, objetivo, adquisición, beneficiarios, monto, cuotas, dirección del usuario Avaldao, dirección del usuario Comerciante y dirección del usuario Avalado.
 3. El usuario completa cada uno de los campos requeridos y presiona el botón *Solicitar*.
 4. El sistema valida que los datos ingresados sean correctos.
 5. El sistema valida que el usuario se encuentre autenticado.
@@ -105,6 +105,30 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 **Excepciones**
 3.1. El usuario presiona el botón *Cancelar*. El CU finaliza.<br>
 6.1. El sistema no puede solicitar el aval e informa al usuario de esta situación. El CU finaliza.<br>
+
+### Editar aval
+
+**Actor**: Solicitante.<br>
+**Precondición**: El aval debe estar en estado *Solicitado*. El usuario debe ser el solicitante y encontrarse autenticado.<br>
+**Disparador**: El usuario presiona el botón *Editar* desde la visualización del aval.<br>
+**Flujo principal**
+
+1. El usuario presiona el botón *Editar* sobre el aval visualizado.
+2. El sistema presenta un formulario con los datos del aval, conteniendo los siguientes campos: proyecto, objetivo, adquisición, beneficiarios, monto, cuotas, dirección pública de los usuarios *Avaldao*, *Solicitante*, *Comerciante* y *Avalado*.
+3. El usuario realiza las modificaciones convenientes y presiona el botón *Actualizar*.
+4. El sistema valida que los datos ingresados sean correctos.
+5. El sistema valida que el aval se encuentre en estado *Solicitado*.
+6. El sistema valida que el usuario sea el solicitante del aval.
+7. El sistema actualiza los datos correspondientes al aval y notifica al usuario de que la acción se realizó con éxito.
+8. El sistema presenta el aval con los datos actualizados.
+9. El CU finaliza.
+
+
+**Flujos alternativos**
+3.1. El usuario presiona el botón *Cancelar*. El sistema descarta los cambios y el CU finaliza.<br>
+
+**Excepciones**
+7.1. El sistema no puede actualizar los datos del aval e informa al usuario de esta situación. El CU finaliza.<br>
 
 
 ### Aceptar solicitud de aval
