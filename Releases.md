@@ -2,6 +2,56 @@
 
 En esta sección de se listan las especificaciones de las versiones liberada. Las versiones son nonmbradas siguiendo la nomenclatura de [Semantic Versioning](https://semver.org/)
 
+## v1.0.0
+
+### Smart contracts
+
+```
+PS C:\dev\acdi\project\avaldao-contract> $env:DAO_ADDRESS="0xd598F0116dd8c36b4E2aEcF7ac54553E93bD340A"
+PS C:\dev\acdi\project\avaldao-contract> npm run rsk-mainnet:deploy
+
+> @acdi/avaldao-contract@1.0.0 rsk-mainnet:deploy C:\dev\acdi\project\avaldao-contract
+> buidler deploy --network rskMainnet
+
+All contracts have already been compiled, skipping compilation.
+Network: 30 rskMainnet.
+Aragon DAO upgrade: 0xd598F0116dd8c36b4E2aEcF7ac54553E93bD340A.
+ - DAO: 0xd598F0116dd8c36b4E2aEcF7ac54553E93bD340A
+ - ACL: 0x1fE3a70Fec6B6eF8A289eACD964E6A45d6EbFEfD
+Admin deploy
+ - Admin Base: 0x41963b4175cCc34bfeA7f37a224968aB36F0f2a7
+ - Admin: 0xf11F972F1b3f57F9B02CDeE317640CFC293D958E
+Fondo de Garantía Vault deploy
+ - Fondo de Garantía Vault Base: 0x472fa850ccade6F3f2673465568747918c3f17e3
+ - Fondo de Garantía Vault: 0x6A638EcBea06ffFBe1876E814F9C124417c7d8ae
+Avaldao deploy
+ - Avaldao Base: 0xADbf18b508a75A7CdF9CB20C2338b85DDaFA0f63
+ - Avaldao: 0x3d45BB04B6D825dc10f832F9Af7144022A5A5Aae
+Set permissions
+ - CREATE_PERMISSIONS_ROLE
+ - SET_EXCHANGE_RATE_PROVIDER_ROLE
+     - Deployer: 0x60Fcf72766F805c04B272796EF1B0B7c4D051c46
+ - ENABLE_TOKEN_ROLE
+     - Deployer: 0x60Fcf72766F805c04B272796EF1B0B7c4D051c46
+ - TRANSFER_ROLE
+     - Avaldao: 0x3d45BB04B6D825dc10f832F9Af7144022A5A5Aae
+     - Account 1: 0x42378fEad5534DbAFf26E7Fc10d24Cb9C6648b1e
+Admin initialized
+- ERC20 Tokens
+- RBTC Exchange Rate
+ - MoCState: 0xb9C42EFc8ec54490a37cA91c423F7285Fa01e257
+ - RoCState: 0x541F68a796Fe5ae3A381d2Aa5a50b975632e40A6
+Exchange Rate Provider deploy.
+Fondo de Garantía Vault initialized
+ - ExchangeRateProvider: 0xf527425BAdbeA6E3838Cd8fCaE55FBb6974FdE13
+Enable token funds
+ - Enable RBTC
+ - RifToken
+ - DocToken
+Avaldao initialized
+PS C:\dev\acdi\project\avaldao-contract> 
+```
+
 ## v1.0.0-alpha.8
 
 ### Smart contracts
