@@ -4,7 +4,7 @@ En esta sección de se listan las especificaciones de las versiones liberada. La
 
 ## v1.0.1
 
-### Smart contracts
+### Smart contracts Mainnet
 
 ```
 PS C:\dev\acdi\project\avaldao-contract> $env:DAO_ADDRESS="0xd598F0116dd8c36b4E2aEcF7ac54553E93bD340A"
@@ -44,6 +44,51 @@ Admin initialized
 Exchange Rate Provider deploy.
 Fondo de Garantía Vault initialized
  - ExchangeRateProvider: 0xf527425BAdbeA6E3838Cd8fCaE55FBb6974FdE13
+Enable token funds
+ - Enable RBTC
+ - RifToken
+ - DocToken
+Avaldao initialized
+PS C:\dev\acdi\project\avaldao-contract> 
+```
+
+### Smart contracts Testnet
+
+```
+> @acdi/avaldao-contract@1.0.1 rsk-testnet:deploy C:\dev\acdi\project\avaldao-contract
+> buidler deploy --network rskTestnet
+
+All contracts have already been compiled, skipping compilation.
+Network: 31 rskTestnet.
+Aragon DAO deploy.
+ - DAO: 0x246afF04959fc235067260d14CB2FCa9F3499517
+ - ACL: 0xAC10c68461Bb112E1483447fFB344977a0263c9E
+Admin deploy
+ - Admin Base: 0x360A3C146A5e53A818ca480e784B86A72b9199B9
+ - Admin: 0x3C2Ee4e94ff0e9c2f3C34da59d87877223adcF57
+Fondo de Garantía Vault deploy
+ - Fondo de Garantía Vault Base: 0x28F9A3a723307A5AE8E4ce7491e886517124D620
+ - Fondo de Garantía Vault: 0xBd84B4B0127053E5b89005C83cDCf7988Be6984F
+Avaldao deploy
+ - Avaldao Base: 0x49Ca54FB5ee95ec2689a8Dd767B043f4c9E4e055
+ - Avaldao: 0x8B5A25dBAdfA0c252060ee0b052B59dAf1009F13
+Set permissions
+ - CREATE_PERMISSIONS_ROLE
+ - SET_EXCHANGE_RATE_PROVIDER_ROLE
+     - Deployer: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
+ - ENABLE_TOKEN_ROLE
+     - Deployer: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
+ - TRANSFER_ROLE
+     - Avaldao: 0x8B5A25dBAdfA0c252060ee0b052B59dAf1009F13
+     - Account 1: 0x9deC90af27E95299D56Cef85eE1aD7E77353dDBB
+Admin initialized
+- ERC20 Tokens
+- RBTC Exchange Rate
+ - MoCState: 0x0adb40132cB0ffcEf6ED81c26A1881e214100555
+ - RoCState: 0x496eD67F77D044C8d9471fe86085Ccb5DC4d2f63
+Exchange Rate Provider deploy.
+Fondo de Garantía Vault initialized
+ - ExchangeRateProvider: 0xf46Fa396A8267914ACa29Db1035d8587ff825A47
 Enable token funds
  - Enable RBTC
  - RifToken
