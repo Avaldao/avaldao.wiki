@@ -2,7 +2,7 @@
 
 En esta sección de se listan las especificaciones de las versiones liberada. Las versiones son nonmbradas siguiendo la nomenclatura de [Semantic Versioning](https://semver.org/)
 
-## v1.0.0
+## v1.0.1
 
 ### Smart contracts
 
@@ -10,7 +10,7 @@ En esta sección de se listan las especificaciones de las versiones liberada. La
 PS C:\dev\acdi\project\avaldao-contract> $env:DAO_ADDRESS="0xd598F0116dd8c36b4E2aEcF7ac54553E93bD340A"
 PS C:\dev\acdi\project\avaldao-contract> npm run rsk-mainnet:deploy
 
-> @acdi/avaldao-contract@1.0.0 rsk-mainnet:deploy C:\dev\acdi\project\avaldao-contract
+> @acdi/avaldao-contract@1.0.1 rsk-mainnet:deploy C:\dev\acdi\project\avaldao-contract
 > buidler deploy --network rskMainnet
 
 All contracts have already been compiled, skipping compilation.
