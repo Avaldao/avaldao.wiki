@@ -2,6 +2,20 @@
 
 En esta sección se describen los distintos procesos de Avaldao.
 
+## Protocolo
+
+A continuación se visualiza el protocolo general de Avaldao.
+
+Para ejemplificar, se asume que el aval cuenta con 3 cuotas. Cada una de ellas tiene el siguiente tratamiento, yendo desde un tratamiento sin conflictos a uno más conflictivo.
+
+![Protocolo](images/protocolo.svg)
+
+- *Cuota 1*: el *Avalado* paga en término la cuota 1 al Comerciante, por lo que este no inicia un reclamo y el monto de la cuota es desbloqueado automáticamente una vez cumplida su fecha de desbloqueo.
+- *Cuota 2*: el *Comerciante* inicia un reclamo porque no ha recibido el pago por parte del *Avalado*. Como el *Avalado* puede argumentar que ha pagado o lo pagará de alguna manera, interviene el *Solicitante* que media entre ambas partes y acuerdan que el *Avalado* se hace cargo del pago y desbloquea manualmente el moneto del aval destinado a la cuota.
+- *Cuota 3*: el *Comerciante* nuevamente inicia un reclamo porque no ha recibido el pago por parte del *Avalado*. Esta vez el *Avalado* no se hace cargo del pago. En este caso el aval respalda al *Comerciante* por el incumplimiento de pago y *Avaldao* le reintegra los fondos correspondientes a la cuota.
+
+En las próximas secciones se detallará el protocolo con los diferentes procesos que lo integran.
+
 ## Proceso de avalado
 
 ![Proceso de avalado](images/proceso-de-avalado.svg)
@@ -9,7 +23,7 @@ En esta sección se describen los distintos procesos de Avaldao.
 - **Solicitar aval**: se describe el proyecto, a quién se va a beneficiar, por qué se requiere un aval, qué se requiere adquirir, montos estimados, etc.
 - **Evaluar solicitud de aval**: se evalúa si la solicitud de aval es apta para el sistema.
 - **Rechazar solicitud de aval**: la solicitud es rechazada y por lo tanto es descartada.
-- **Aceptar solicitud de aval**: la solicitud es aceptada y se habilita el aval para ser firmado.
+- **Crear aval (blockchain)**: la solicitud es aceptada y se crea el aval en la blockchain, habilitándolo para ser firmado.
 - **Existen fondos?**: el aval puede firmarse por parte de *Avaldao* una vez que el fondo de garantía cuente con el monto suficiente para cubrir el pago. Esta actividad debe realizarse de manera automática, impidiendo firmar si no existen suficientes fondos.
 - **Firmar conformidad de aval**: los usuarios *Solicitante*, *Comerciante*, *Avalado* y *Avaldao* (en última instancia) firman con sus claves privadas el aval aceptado.
 - **Bloquear fondos**: los fondos necesarios para el aval se bloquean en el fondo de garantía.
