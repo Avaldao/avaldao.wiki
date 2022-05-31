@@ -6,5 +6,6 @@
 * [Arquitectura](Arquitectura)
 * [Planificación](Planificacion)
 * [Despliegue](Despliegue)
+* [Screenshots](Screenshots/Screenshots)
 * [Releases](Releases)
 * [Etapa 2](etapa2/Etapa2)
