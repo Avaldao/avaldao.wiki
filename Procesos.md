@@ -12,7 +12,7 @@ Para ejemplificar, se asume que el aval cuenta con 3 cuotas. Cada una de ellas t
 
 - *Cuota 1*: el *Avalado* paga en término la cuota 1 al Comerciante, por lo que este no inicia un reclamo y el monto de la cuota es desbloqueado automáticamente una vez cumplida su fecha de desbloqueo.
 - *Cuota 2*: el *Comerciante* inicia un reclamo porque no ha recibido el pago por parte del *Avalado*. Como el *Avalado* puede argumentar que ha pagado o lo pagará de alguna manera, interviene el *Solicitante* que media entre ambas partes y acuerdan que el *Avalado* se hace cargo del pago y desbloquea manualmente el moneto del aval destinado a la cuota.
-- *Cuota 3*: el *Comerciante* nuevamente inicia un reclamo porque no ha recibido el pago por parte del *Avalado*. Esta vez el *Avalado* no se hace cargo del pago. En este caso el aval respalda al *Comerciante* por el incumplimiento de pago y *Avaldao* le reintegra los fondos correspondientes a la cuota.
+- *Cuota 3*: el *Comerciante* nuevamente inicia un reclamo porque no ha recibido el pago por parte del *Avalado*. Esta vez el *Avalado* no se hace cargo del pago. En este caso el aval respalda al *Comerciante* por el incumplimiento de pago y *Avaldao* ejecuta la garantía.
 
 En las próximas secciones se detallará el protocolo con los diferentes procesos que lo integran.
 
@@ -28,27 +28,27 @@ En las próximas secciones se detallará el protocolo con los diferentes proceso
 - **Firmar conformidad de aval**: los usuarios *Solicitante*, *Comerciante*, *Avalado* y *Avaldao* (en última instancia) firman con sus claves privadas el aval aceptado.
 - **Bloquear fondos**: los fondos necesarios para el aval se bloquean en el fondo de garantía.
 
-## Proceso de reclamo de reintegro por morosidad
+## Proceso de reclamo de garantía
 
-![Proceso de reclamo de reintegro por morosidad](images/proceso-de-reclamo-de-reintegro-por-morosidad.svg)
+![Proceso de reclamo de garantía](images/proceso-de-reclamo-de-garantia.svg)
 
-- **Reclamar reintegro por morosidad**: el *Comerciante* inicia el reclamo de reintegro por morosidad al no recibir el pago por parte del *Avalado* de un aval.
+- **Reclamar garantía**: el *Comerciante* inicia el reclamo de la garantía al no recibir el pago por parte del *Avalado* de un aval.
 - **Aval reclamable?**: el sistema verifica si el aval es apto para que sea reclamado. Las reglas son las siguientes:
     - El aval debe estar en estado *Vigente*.
     - El aval no debe tener un reclamo en estado *Vigente*.
     - La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.
 - **Crear reclamo para el aval**: el sistema crea un nuevo reclamo *Vigente* para el aval. Esto significa que los fondos no se desbloquearán de manera automática y se requerirá del desbloqueo manual.
 
-## Proceso de reintegro por morosidad
+## Proceso de ejecución de garantía
 
-![Proceso de reintegro por morosidad](images/proceso-de-reintegro-por-morosidad.svg)
+![Proceso de ejecución de garantía](images/proceso-de-ejecucion-de-garantia.svg)
 
-- **Ejecutar reintegro por morosidad**: el usuario *Avaldao* ejecuta el reintegro por morosidad, previmente reclamado por el usuario *Comerciante*.
-- **Aval reintegrable?**: un aval es reintegrable si está en estado *Vigente* y existe un reclamo *Vigente* por parte del comerciante.
-- **Detectar cuotas a reintegrar**: se detectan aquellas cuotas *Pendientes* donde la fecha actual es mayor a la fecha de vencimiento. El monto de estas cuotas será reintegrado al usuario *Comerciante* que ha hecho el reclamo.
-- **Hay cuota a reintegrar?**: si existe al menos una cuota a reintegrar entre las cuotas pendientes detectadas.
-- **Tomar primer cuota a reintegar**: se toma la primer cuota detectada para ser procesada por el reintegro.
-- **Reintegrar cuota**: reintegrar el monto de la cuota en la wallet del usuario *Comerciante*. El estado de la cuota pasa a *Reintegrada*.
+- **Ejecutar garantía**: el usuario *Avaldao* ejecuta la garantía de una aval, previamente reclamado por el usuario *Comerciante*.
+- **Aval en condición de ejecución de garantía?**: si el aval está en estado *Vigente* y existe un reclamo *Vigente* por parte del comerciante.
+- **Detectar cuotas a garantizar**: se detectan aquellas cuotas *Pendientes* donde la fecha actual es mayor a la fecha de vencimiento. El monto de estas cuotas será trasnferido al usuario *Comerciante* que ha hecho el reclamo.
+- **Hay cuota a garantizar?**: si existe al menos una cuota a garantizar entre las cuotas pendientes detectadas.
+- **Tomar primer cuota a garantizar**: se toma la primer cuota detectada para ser procesada por la ejecución de la garantía.
+- **Garantizar cuota**: transfiere el monto de la cuota en la wallet del usuario *Comerciante*. El estado de la cuota pasa a *Garantia ejecutada*.
 - **Cerrar reclamo**: el sistema cierra el reclamo, colocándolo en estado *Cerrado*.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente*.
 - **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
@@ -61,7 +61,7 @@ En las próximas secciones se detallará el protocolo con los diferentes proceso
 - **Iterar por todos los avales**: se analizan todos los avales del sistema.
 - **Existe siguiente aval?**: existe un aval para analizar su desbloqueo de fondos.
 - **Aval vigente?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos está en estado *Vigente*.
-- **Aval reclamado?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos tiene algún reclamo *Vigente*. Esto significa que el comerciante inició un reclamo de reintegro de fondos al aval.
+- **Aval reclamado?**: el sistema verifica si el aval sobre el que se inicia el desbloqueo de fondos tiene algún reclamo *Vigente*. Esto significa que el comerciante inició un reclamo de garantía del aval.
 - **Cancelar desbloqueo de fondos**: el desbloqueo de fondos es cancelado sin realizar más acciones.
 - **Buscar cuota válida para desbloquear fondos**: se busca la primer cuota que reune las condiciones para que sus fondos puedan ser desbloquedos. Se siguen las siguientes reglas:
     - Se analizan todas las cuotas, desde la primera hasta la última. El proceso finaliza una vez que se encuentra una cuota válida para desbloquear o no se encuentra ninguna cuota válida.
@@ -87,6 +87,6 @@ En las próximas secciones se detallará el protocolo con los diferentes proceso
 
 ![Ejemplo de aval sin reclamo](images/ejemplo-aval-sin-reclamo.svg)
 
-![Ejemplo de aval con reclamo sin reintegro](images/ejemplo-aval-con-reclamo-sin-reintegro.svg)
+![Ejemplo de aval con reclamo sin ejecución de garantía](images/ejemplo-aval-con-reclamo-sin-ejecucion-de-garantia.svg)
 
-![Ejemplo de aval con reclamo y reintegro total](images/ejemplo-aval-con-reclamo-y-reintegro-total.svg)
+![Ejemplo de aval con reclamo y ejecución de garantía](images/ejemplo-aval-con-reclamo-y-ejecucion-de-garantia.svg)

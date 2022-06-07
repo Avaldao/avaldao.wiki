@@ -243,27 +243,27 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 2.1. El sistema cancela el desbloqueo de fondos de cuota porque no es ejecutado por el *Solicitante*. El CU finaliza.<br>
 
-### Reclamar reintegro por morosidad
+### Reclamar garantía
 
 **Actor**: Comerciante<br>
 **Precondición**: El aval debe estar en estado *Vigente*. El aval no debe tener un reclamo en estado *Vigente*. La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.<br>
-**Disparador**: El usuario presiona el botón *Reclamar reintegro* desde la visualización del aval.<br>
+**Disparador**: El usuario presiona el botón *Reclamar garantía* desde la visualización del aval.<br>
 **Flujo principal**
 
-1. El usuario presiona el botón *Reclamar reintegro* desde la visualización del aval.
+1. El usuario presiona el botón *Reclamar garantía* desde la visualización del aval.
 2. El sistema verifica que el desbloqueo se realice con la cuenta del usuario *Comerciante*.
 3. El sistema crea el reclamo en estado *Vigente*. El CU finaliza.
 
-### Reintegro por morosidad
+### Ejecución de garantía
 
 **Actor**: Avaldao<br>
 **Precondición**: El aval debe estar en estado *Vigente*. El aval debe tener un reclamo en estado *Vigente*. La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.<br>
-**Disparador**: El usuario presiona el botón *Reintegrar aval* desde la visualización del aval.<br>
+**Disparador**: El usuario presiona el botón *Ejecutar garantía* desde la visualización del aval.<br>
 **Flujo principal**
 
-1. El usuario presiona el botón *Reintegrar aval* desde la visualización del aval.
-2. El sistema verifica que el reintegro se realice con la cuenta del usuario *Avaldao*.
-3. El sistema reintegra al comerciante todas las cuotas en estado *Pendiente* que han venicido.
+1. El usuario presiona el botón *Ejecutar garantía* desde la visualización del aval.
+2. El sistema verifica que la ejecución de la garantía se realice con la cuenta del usuario *Avaldao*.
+3. El sistema transfiere al comerciante el fondo de las cuotas en estado *Pendiente* que han venicido.
 4. Se cierra el reclamo *Vigente*.
 5. El CU finaliza.
 
