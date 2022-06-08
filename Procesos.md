@@ -67,7 +67,7 @@ En las próximas secciones se detallará el protocolo con los diferentes proceso
     - Se analizan todas las cuotas, desde la primera hasta la última. El proceso finaliza una vez que se encuentra una cuota válida para desbloquear o no se encuentra ninguna cuota válida.
     - Una cuota es válida para desbloquear fondos si su estado es *Pendiente* y la fecha actual es igual o mayor a la fecha de desbloqueo de fondos de la cuota.
 - **Existe cuota válida?**: determina si existe o no una cuota válida desde donde desbloquear los fondos.
-- **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Pagada*.
+- **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Garantia cancelada*.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente* luego de desbloquear los fondos.
 - **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
 
@@ -76,7 +76,7 @@ En las próximas secciones se detallará el protocolo con los diferentes proceso
 ![Proceso de desbloqueo manual de fondos de cuota de aval](images/proceso-de-desbloqueo-manual-de-fondos-de-cuota-de-aval.svg)
 
 - **Iniciar desbloqueo de fondos de aval de primer cuota Pendiente**: el *Solicitante* selecciona la primer cuota en estado *Pendiente* e inicia el desbloqueo de fondos de la cuota.
-- **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Pagada*.
+- **Desbloquear fondos de cuota de aval**: desbloquea el monto de la cuota desde el fondo de garantía del aval y lo deja disponible para que constituya el fondo de garantía general. El estado de la cuota pasa a *Garantia cancelada*.
 - **Existe cuota Pendiente?**: determina si aún existe alguna cuota en estado *Pendiente* luego de desbloquear los fondos.
 - **Finalizar aval**: se finaliza el aval, pasando a estado *Finalizado*.
 - **Existe reclamo?**: determina si el aval cuenta con un reclamo *Vigente*.

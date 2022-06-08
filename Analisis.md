@@ -205,7 +205,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 4. El sistema verifica que cada aval esté en estado *Vigente* y que no cuente con reclamos en estado *Vigente*.
 5. El sistema busca la primer cuota en estado *Pendiente* de cada aval, cuya fecha de desbloqueo de fondos sea posterior o igual a la fecha actual.
 6. El sistema retorna al Fondo de Garantía General los tokens bloqueados en cada aval, equivalentes al monto FIAT de la cuota. *TODO Esta especificación asume que los token tienen el mismo valor que al momento de bloquearse en el aval, lo cual debe mejorarse.*
-7. El sistema coloca a la cuota en estado *Pagada*.
+7. El sistema coloca a la cuota en estado *Garantia cancelada*.
 8. El sistema coloca cada aval en estado *Finalizado* si ya no cuenta con cuotas en estado *Pendiente*. El CU finaliza.
 
 **Flujos alternativos**
@@ -230,7 +230,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 3. El sistema verifica que el aval esté en estado *Vigente*.
 4. El sistema busca la primer cuota en estado *Pendiente*.
 5. El sistema retorna al fondo de garantía general los tokens bloqueados en el aval, equivalentes al monto FIAT de la cuota. *TODO Esta especificación asume que los token tienen el mismo valor que al momento de bloquearse en el aval, lo cual debe mejorarse.*
-6. El sistema coloca a la cuota en estado *Pagada*.
+6. El sistema coloca a la cuota en estado *Garantia cancelada*.
 7. El sistema coloca el aval en estado *Finalizado* si ya no cuenta con cuotas en estado *Pendiente*. El CU finaliza.
 8. Si el aval tiene un reclamo *Vigente* y no existe cuota en mora, entonces el sistema coloca el reclamo en estado *Cerrado*.
 
