@@ -256,13 +256,13 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ### Ejecución de garantía
 
-**Actor**: Avaldao<br>
+**Actor**: Solicitante<br>
 **Precondición**: El aval debe estar en estado *Vigente*. El aval debe tener un reclamo en estado *Vigente*. La fecha actual debe ser mayor a la fecha de vencimiento de la primera cuota *Pendiente*.<br>
 **Disparador**: El usuario presiona el botón *Ejecutar garantía* desde la visualización del aval.<br>
 **Flujo principal**
 
 1. El usuario presiona el botón *Ejecutar garantía* desde la visualización del aval.
-2. El sistema verifica que la ejecución de la garantía se realice con la cuenta del usuario *Avaldao*.
+2. El sistema verifica que la ejecución de la garantía se realice con la cuenta del usuario *Solicitante*.
 3. El sistema transfiere al comerciante el fondo de las cuotas en estado *Pendiente* que han venicido.
 4. Se cierra el reclamo *Vigente*.
 5. El CU finaliza.
