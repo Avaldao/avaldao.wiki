@@ -47,7 +47,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ### Listar contratos de aval
 
-**Actor**: Solicitante, Comerciante, Avalado, Avaldao, Anónimo e Inversor.<br>
+**Actor**: Solicitante, Comerciante, Avalado, Avaldao.<br>
 **Precondición**: Debe existir al menos un aval para listar.<br>
 **Disparador**: El usuario ingresa a la página principal de la aplicación.<br>
 **Flujo principal**
@@ -59,7 +59,7 @@ Aquí se especifican los actores intervinientes en el sistema, los principales c
 
 ### Visualizar contrato de aval
 
-**Actor**: Solicitante, Comerciante, Avalado, Avaldao, Anónimo e Inversor.<br>
+**Actor**: Solicitante, Comerciante, Avalado, Avaldao.<br>
 **Precondición**: El aval tiene que existir entre los listados.<br>
 **Disparador**: El usuario presiona el botón *Visualizar* sobre el aval listado.<br>
 **Flujo principal**
