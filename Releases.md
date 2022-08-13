@@ -2,6 +2,181 @@
 
 En esta sección de se listan las especificaciones de las versiones liberada. Las versiones son nonmbradas siguiendo la nomenclatura de [Semantic Versioning](https://semver.org/)
 
+## v2.0.0
+
+### Smart contracts Testnet
+
+```
+PS C:\dev\acdi\project\avaldao-contract> npm run rsk-testnet:deploy
+
+> @acdi/avaldao-contract@2.0.0 rsk-testnet:deploy C:\dev\acdi\project\avaldao-contract
+> npm run compile && buidler deploy --network rskTestnet
+
+
+> @acdi/avaldao-contract@2.0.0 compile C:\dev\acdi\project\avaldao-contract
+> copy-files-from-to && buidler compile --force
+
+Reading copy instructions from file copy-files-from-to.cjson
+
+Starting copy operation in "default" mode: (overwrite option is on)
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/Admin.json to artifacts/Admin.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ExchangeRateProvider.json to artifacts/ExchangeRateProvider.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/MoCStateMock.json to artifacts/MoCStateMock.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/RoCStateMock.json to artifacts/RoCStateMock.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/DocTokenMock.json to artifacts/DocTokenMock.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/RifTokenMock.json to artifacts/RifTokenMock.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ACL.json to artifacts/ACL.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ACLHelpers.json to artifacts/ACLHelpers.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ACLSyntaxSugar.json to artifacts/ACLSyntaxSugar.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/Admin.json to artifacts/Admin.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/AppStorage.json to artifacts/AppStorage.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/AragonApp.json to artifacts/AragonApp.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/Autopetrified.json to artifacts/Autopetrified.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ConversionHelpers.json to artifacts/ConversionHelpers.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/DocTokenMock.json to artifacts/DocTokenMock.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/EfemConstants.json to artifacts/EfemConstants.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ERC20.json to artifacts/ERC20.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/EtherTokenConstant.json to artifacts/EtherTokenConstant.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/EVMScriptRegistryConstants.json to artifacts/EVMScriptRegistryConstants.json  
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/EVMScriptRunner.json to artifacts/EVMScriptRunner.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ExchangeRateProvider.json to artifacts/ExchangeRateProvider.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IACL.json to artifacts/IACL.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IACLOracle.json to artifacts/IACLOracle.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IEVMScriptExecutor.json to artifacts/IEVMScriptExecutor.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IEVMScriptRegistry.json to artifacts/IEVMScriptRegistry.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IKernel.json to artifacts/IKernel.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IKernelEvents.json to artifacts/IKernelEvents.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IMoCState.json to artifacts/IMoCState.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/Initializable.json to artifacts/Initializable.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IRoCState.json to artifacts/IRoCState.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/IsContract.json to artifacts/IsContract.json
+on                                                                                                          verable.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/KernelNamespaceConstants.json to artifacts/KeronnelNamespaceConstants.json                                                                                  nelNamespaceConstants.json      
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/MoCStateMock.json to artifacts/MoCStateMock.jsonon
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/Petrifiable.json to artifacts/Petrifiable.jsonard.json
+                                                                                                            on
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/ReentrancyGuard.json to artifacts/ReentrancyGuonard.json                                                                                                    json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/RifTokenMock.json to artifacts/RifTokenMock.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/RoCStateMock.json to artifacts/RoCStateMock.json                                                                                                          s.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/RoleConstants.json to artifacts/RoleConstants.uredStorage.jsonjson                                                                                                        rable.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/SafeERC20.json to artifacts/SafeERC20.json    
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/SafeMath.json to artifacts/SafeMath.json      
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/TimeHelpers.json to artifacts/TimeHelpers.json
+
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/Uint256Helpers.json to artifacts/Uint256Helpers.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/UnstructuredStorage.json to artifacts/UnstructuredStorage.json
+ ✓ Copied [ utf8 ] node_modules/@acdi/efem-contract/artifacts/VaultRecoverable.json to artifacts/VaultRecoverable.json
+Compiling...
+
+
+contracts/FondoGarantiaVault.sol:2:1: Warning: Experimental features are turned on. Do not use experimental 
+features on live deployments.
+pragma experimental ABIEncoderV2;
+^-------------------------------^
+
+
+
+contracts/Avaldao.sol:2:1: Warning: Experimental features are turned on. Do not use experimental features on live deployments.
+pragma experimental ABIEncoderV2;
+^-------------------------------^
+
+
+
+contracts/Aval.sol:357:13: Warning: This declaration shadows an existing declaration.
+            uint256 montoFiat,
+            ^---------------^
+contracts/Aval.sol:70:5: The shadowed declaration is here:
+    uint256 public montoFiat; // Monto en moneda FIAT requerido para el aval, medido en centavos de USD.    
+    ^----------------------^
+
+
+
+
+contracts/Aval.sol:360:13: Warning: This declaration shadows an existing declaration.
+            CuotaStatus status
+            ^----------------^
+contracts/Aval.sol:74:5: The shadowed declaration is here:
+    Status public status; // Estado del aval.
+    ^------------------^
+
+
+
+
+@aragon/os/contracts/acl/IACL.sol:13:5: Warning: Functions in interfaces should be declared external.
+    function hasPermission(address who, address where, bytes32 what, bytes how) public view returns (bool);
+    ^-----------------------------------------------------------------------------------------------------^
+
+
+
+@aragon/os/contracts/evmscript/IEVMScriptRegistry.sol:24:5: Warning: Functions in interfaces should be declared external.
+    function getScriptExecutor(bytes script) public view returns (IEVMScriptExecutor);
+    ^--------------------------------------------------------------------------------^
+
+
+
+@aragon/os/contracts/common/VaultRecoverable.sol:49:34: Warning: Unused function parameter. Remove or comment out the variable name to silence this warning.
+    function allowRecoverability(address token) public view returns (bool) {
+                                 ^-----------^
+
+Compiled 38 contracts successfully
+All contracts have already been compiled, skipping compilation.
+2022-08-11T14:56:07.107Z
+Network: 31 rskTestnet.
+
+Aragon DAO
+-------------------------------------
+ Deploy Aragon DAO.
+ - DAO: 0x0ECaDc44331509A486123E538A9B54447D109d70
+ - ACL: 0x8299EC1F9705ED97846769CA81F0dE45eac689eC
+
+Admin Contract
+-------------------------------------
+ Deploy Admin
+ - Admin Base: 0xE0490Cb1B5C56d70B7F6549b310D407B05A2E15E
+ - Admin: 0x35e08235457394A1C50dF3C1641BD4996F2EBB5F
+ Permisos
+ - CREATE_PERMISSIONS_ROLE
+   - User: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
+ - Admin initialized
+
+Exchange Rate Provider Contract
+-------------------------------------
+ - Rif Token: 0x19f64674d8a5b4e652319f5e239efd3bc969a1fe
+ - Doc Token: 0xCB46c0ddc60D18eFEB0E586C17Af6ea36452Dae0
+ - MoC State: 0x0adb40132cB0ffcEf6ED81c26A1881e214100555
+ - RoC State: 0x496eD67F77D044C8d9471fe86085Ccb5DC4d2f63
+ Deploy Exchange Rate Provider.
+ - Exchange Rate Provider: 0x0BdfeC3D2EC961a9398DCA6BF77E0027e964Fc24
+
+Fondo de Garantía Contract
+-------------------------------------
+ Deploy Fondo de Garantía
+ - Fondo de Garantía Vault Base: 0x9CDc589dF17A639a71cdA27aE68D49F249e75eCD
+ - Fondo de Garantía Vault: 0x95Caa33B65e07474F627AaF5D3E23b846489A0D1
+
+Avaldao Contract
+-------------------------------------
+ Deploy Avaldao
+ - Avaldao Base: 0xc95fc438cBc6437016EDCea465c6eC91048E5A59
+ - Avaldao: 0x0185e73DaaC1FBF56f71448477026A6A3Dd39aFE
+
+Permisos
+-------------------------------------
+ - SET_EXCHANGE_RATE_PROVIDER_ROLE
+   - User: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
+ - ENABLE_TOKEN_ROLE
+   - User: 0x41ba2e6eF76ABFd57fC0DD03e696c711EC4002Ca
+ - TRANSFER_ROLE
+   - Contract: 0x0185e73DaaC1FBF56f71448477026A6A3Dd39aFE
+   - User: 0x9deC90af27E95299D56Cef85eE1aD7E77353dDBB
+
+Inicialización
+-------------------------------------
+ - Fondo de Garantía Vault initialized
+ - Avaldao initialized
+PS C:\dev\acdi\project\avaldao-contract>
+```
+
 ## v1.0.1
 
 ### Smart contracts Mainnet
