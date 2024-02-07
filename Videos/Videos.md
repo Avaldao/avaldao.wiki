@@ -12,7 +12,13 @@ Luego debe presionar sobre la opción "Registrarse" y completar los datos del fo
 
 Para finalizar, el usuario debe presionar el botón "Guardar" y firmar el mensaje en la billetera crypto.
 
-**Video**: https://watch.screencastify.com/v/yOKu9jxk9rhHtd1hOEsO
+<iframe width="928"
+    height="522"
+    src="https://www.youtube.com/embed/oGNy-lfodzk?list=PLTD92i6qgTAaG0FSCdLn7SnhMNLQQIpZH"
+    title="1- Registración de usuario"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen>
+</iframe>
 
 ## Administración de usuario
 
