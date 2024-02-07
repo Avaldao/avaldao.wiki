@@ -12,7 +12,7 @@ Luego debe presionar sobre la opción "Registrarse" y completar los datos del fo
 
 Para finalizar, el usuario debe presionar el botón "Guardar" y firmar el mensaje en la billetera crypto.
 
-[![1- Registración de usuario](https://img.youtube.com/vi/oGNy-lfodzk/0.jpg)](https://www.youtube.com/watch?v=oGNy-lfodzk&list=PLTD92i6qgTAaG0FSCdLn7SnhMNLQQIpZH&index=1)
+[![1- Registración de usuario](https://img.youtube.com/vi/oGNy-lfodzk/0.jpg)](https://www.youtube.com/watch?v=oGNy-lfodzk)
 
 ## Administración de usuario
 
@@ -24,7 +24,7 @@ Vamos a configurar este usuario con el rol "Solicitante" para que pueda realizar
 
 Seleccionamos el rol y presionamos "Guardar". Como el rol debe almacenarse en la blockchain, la aplicación solicita que firmemos la transacción con la billetera del usuario administrador.
 
-**Video**: https://watch.screencastify.com/v/ipF0w9ydO8mrHMAf7NjO
+[![2- Administración de usuario](https://img.youtube.com/vi/v_NmeJwtnqo/0.jpg)](https://www.youtube.com/watch?v=v_NmeJwtnqo)
 
 ## Solicitud de aval
 
@@ -38,7 +38,7 @@ Por último deben completarse las direcciones de las billeteras de los usuarios 
 
 Una vez creada la solicitud del aval, está lista para que el usuario Avaldao acepta o rechace dicha solicitud. 
 
-**Video**: https://watch.screencastify.com/v/QBEGLNJ7DzQmhs1c2qHj
+[![3- Solicitud de aval](https://img.youtube.com/vi/738RXqQ5cfk/0.jpg)](https://www.youtube.com/watch?v=738RXqQ5cfk)
 
 ## Aceptar aval
 
@@ -48,7 +48,7 @@ Para ello debe presionar la opción "Mis avales" del menú principal. Visualizar
 
 Esta operación almacena el aval en la blockchain de RSK, por lo que es necesario que el usuario firme la transacción con su billetera.
 
-**Video**: https://watch.screencastify.com/v/ttRj9wzBmU2M1UD0JX4f
+[![4- Aceptar aval](https://img.youtube.com/vi/JO_zJjNBR04/0.jpg)](https://www.youtube.com/watch?v=JO_zJjNBR04)
 
 ## Firma múltiple del aval
 
@@ -60,7 +60,7 @@ El usuario Avaldao firma el aval offchain, y como segundo paso confirma la trans
 
 En este punto el aval entra en vigencia.
 
-**Video**: https://watch.screencastify.com/v/Kyh5t3IKvlYZ7jrxKE6y
+[![5- Firma múltiple del aval](https://img.youtube.com/vi/EMHrzN0jJE4/0.jpg)](https://www.youtube.com/watch?v=EMHrzN0jJE4)
 
 ## Desbloqueo manual de cuota
 
@@ -70,7 +70,7 @@ Esta acción puede realizarse también manualmente por el Solcitante si el Avala
 
 La cuota pasa a estado "Garantía cancelada" porque los fondos son devueltos al fondo común y no son enviados a la billetera del Comerciante.
 
-**Video**: https://watch.screencastify.com/v/kIWdx51uG5VQ0FTm4IGy
+[![6- Desbloqueo manual de cuota](https://img.youtube.com/vi/7c_6aSs8JJY/0.jpg)](https://www.youtube.com/watch?v=7c_6aSs8JJY)
 
 ## Reclamo de garantía
 
@@ -80,7 +80,7 @@ En este caso, el usuario Comerciante puede dirigirse al aval e iniciar el reclam
 
 Como se visualiza, el reclamo ha sido creado y el Solicitante debe decidir si ejecuta o no la garantía.
 
-**Video**: https://watch.screencastify.com/v/zS5KbZOkA3bQXi4CDtUG
+[![7- Reclamo de garantía](https://img.youtube.com/vi/PkDrewvraMI/0.jpg)](https://www.youtube.com/watch?v=PkDrewvraMI)
 
 ## Ejecución de la garantía
 
@@ -90,4 +90,4 @@ Para ello debe dirigirse al aval y ejecutar la garantía del mismo.
 
 Como se observa, las cuotas que estaban vencidas e impagas pasaron al estado Garantía ejecutada porque sus fondos fueron enviados a la billetera del usuario Comerciante.
 
-**Video**: https://watch.screencastify.com/v/4wzXjSo0dO0f0naVVrrF
+[![8- Ejecución de la garantía](https://img.youtube.com/vi/AZ8Q8UiDKl0/0.jpg)](https://www.youtube.com/watch?v=AZ8Q8UiDKl0)
